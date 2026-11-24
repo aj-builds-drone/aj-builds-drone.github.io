@@ -4,20 +4,10 @@ import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    initials: "NP",
-    name: "Nitish Patil",
-    role: "PhD Candidate in ECE",
-    org: "Mississippi State University",
-    date: "December 2021",
-    tag: "UAVs & Image Processing",
-    quote:
-      "Ajaya is a multi-talented person with the level of knowledge you would expect from a PhD candidate. He has quite the problem solving capabilities and would be considered an expert in the field of Electrical and Computer Engineering. I had the pleasure of working with him on the software side of UAVs and image processing where he shows excellent leadership qualities.",
-  },
-  {
     initials: "AG",
     name: "Alexis Grey",
-    role: "Embedded Software Engineer",
-    org: "AMD (Manager)",
+    role: "Embedded Software Engineering Manager",
+    org: "AMD",
     date: "February 2024",
     tag: "FPGA Design & High-Speed Protocols",
     quote:
@@ -43,6 +33,16 @@ const testimonials = [
     quote:
       "I mentored AJ through the AMD Mentor Program. I found him to be both very eager to learn and easy to work with. In his current role at AMD, he debugs both hardware and software issues reported by networking customers. These multidisciplinary skills have made him a very valuable asset to AMD.",
   },
+  {
+    initials: "NP",
+    name: "Nitish Patil",
+    role: "PhD Candidate in ECE",
+    org: "Mississippi State University",
+    date: "December 2021",
+    tag: "UAVs & Image Processing",
+    quote:
+      "Ajaya is a multi-talented person with the level of knowledge you would expect from a PhD candidate. He has quite the problem solving capabilities and would be considered an expert in the field of Electrical and Computer Engineering. I had the pleasure of working with him on the software side of UAVs and image processing where he shows excellent leadership qualities.",
+  },
 ];
 
 export default function TestimonialsSection() {
@@ -58,15 +58,15 @@ export default function TestimonialsSection() {
         >
           <div className="flex items-center gap-3 mb-2">
             <span className="font-mono text-xs text-accent-orange tracking-widest">
-              [REC]
+              [REF]
             </span>
             <div className="h-px flex-1 bg-gradient-to-r from-accent-orange/50 to-transparent" />
           </div>
           <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider">
-            SIGNAL INTERCEPTS
+            ENGINEERING ENDORSEMENTS
           </h2>
           <p className="mt-2 text-text-secondary text-base max-w-2xl">
-            What colleagues, managers, and research collaborators say about working with AJ.
+            Feedback from engineering managers, staff architects, and research collaborators across AMD/Xilinx and university R&amp;D.
           </p>
         </motion.div>
 

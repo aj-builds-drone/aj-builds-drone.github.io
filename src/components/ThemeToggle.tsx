@@ -52,8 +52,9 @@ export default function ThemeToggle() {
   useEffect(() => {
     const stored = localStorage.getItem("aj-theme") as Theme | null;
     if (stored === "day" || stored === "night") {
-      setTheme(stored);
       applyTheme(stored);
+      const id = requestAnimationFrame(() => setTheme(stored));
+      return () => cancelAnimationFrame(id);
     }
   }, []);
 
@@ -82,7 +83,7 @@ export default function ThemeToggle() {
           }`}
         />
       </span>
-      <span className="hidden sm:inline">{isDay ? "DAY" : "NIT"}</span>
+      <span className="hidden sm:inline">{isDay ? "DAY" : "NIGHT"}</span>
     </button>
   );
 }

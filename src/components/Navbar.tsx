@@ -7,14 +7,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { href: "/", label: "HOME", code: "00" },
-  { href: "/projects", label: "HANGAR", code: "01" },
-  { href: "/services", label: "SERVICES", code: "02" },
-  { href: "/research-match", label: "RESEARCH", code: "03" },
-  { href: "/grant-calculator", label: "GRANTS", code: "04" },
-  { href: "/university-partners", label: "PARTNERS", code: "05" },
-  { href: "/roi-calculator", label: "ROI", code: "06" },
-  { href: "/contact", label: "RFQ", code: "07" },
+  { href: "/", label: "HOME" },
+  { href: "/projects", label: "HANGAR" },
+  { href: "/services", label: "SERVICES" },
+  { href: "/contact", label: "CONTACT" },
 ];
 
 export default function Navbar() {
@@ -29,17 +25,17 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border-dim">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border-dim">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 border border-accent-green relative flex items-center justify-center">
+          {/* Brand Lockup */}
+          <Link href="/" aria-label="AJ Builds Drone home" className="flex items-center gap-3 group">
+            <div className="w-8 h-8 border border-border-bright relative flex items-center justify-center">
               <div className="w-2 h-2 bg-accent-green pulse-green" />
-              <div className="absolute inset-0 border border-accent-green/30 scale-125 pointer-events-none" />
+              <div className="absolute inset-0 border border-border-bright/30 scale-125 pointer-events-none" />
             </div>
-            <span className="font-mono text-sm tracking-widest text-accent-green">
-              AJ//DRONE<span className="text-accent-orange">_SYS</span>
+            <span className="font-mono text-sm font-semibold tracking-widest text-foreground group-hover:text-accent-orange transition-colors">
+              AJ BUILDS <span className="text-accent-orange">DRONE</span>
             </span>
           </Link>
 
@@ -58,15 +54,6 @@ export default function Navbar() {
                       : "text-text-secondary hover:text-accent-orange"
                   }`}
                 >
-                  <span
-                    className={`mr-1 ${
-                      active
-                      ? "text-accent-orange"
-                        : "text-border-bright group-hover:text-accent-orange/50"
-                    }`}
-                  >
-                    [{link.code}]
-                  </span>
                   {link.label}
                   <span
                     className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-px bg-accent-orange transition-all ${
@@ -78,13 +65,13 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Status Indicator + Theme Toggle */}
+          {/* Operator Status + Theme Toggle */}
           <div className="hidden md:flex items-center gap-4 font-mono text-xs tracking-wider">
+            <span className="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 rounded border border-border-dim bg-surface text-[10px] tracking-widest text-text-secondary">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-green pulse-green" />
+              PART 107 · AUSTIN, TX
+            </span>
             <ThemeToggle />
-            <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-accent-green pulse-green" />
-              <span className="text-accent-green">SYS ONLINE</span>
-            </div>
           </div>
 
           {/* Mobile Toggle */}
@@ -92,6 +79,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-text-secondary hover:text-accent-orange"
             aria-label="Toggle navigation"
+            aria-expanded={isOpen}
           >
             <div className="w-5 h-4 flex flex-col justify-between">
               <span className={`block h-px bg-current transition-transform ${isOpen ? "rotate-45 translate-y-1.5" : ""}`} />
@@ -124,7 +112,6 @@ export default function Navbar() {
                       : "text-text-secondary hover:text-accent-orange hover:bg-surface"
                   }`}
                 >
-                  <span className={isActive(link.href) ? "text-accent-orange mr-2" : "text-border-bright mr-2"}>[{link.code}]</span>
                   {link.label}
                 </Link>
               ))}

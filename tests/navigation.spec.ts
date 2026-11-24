@@ -52,27 +52,27 @@ test.describe("Navigation — Internal Links", () => {
     await expect(page).toHaveURL(/\/services\//, { timeout: 10000 });
   });
 
-  test("navbar RFQ link navigates to /contact/", async ({ page }) => {
+  test("navbar CONTACT link navigates to /contact/", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await openMenuIfMobile(page);
-    await page.locator("nav a:visible", { hasText: "RFQ" }).first().click();
+    await page.locator("nav a:visible", { hasText: "CONTACT" }).first().click();
     await expect(page).toHaveURL(/\/contact\//);
   });
 });
 
 /* ─── Hero Section ─── */
 test.describe("Navigation — Hero CTAs", () => {
-  test("REQUEST FOR QUOTE CTA links to contact", async ({ page }) => {
+  test("Discuss a project CTA links to contact", async ({ page }) => {
     await page.goto("/");
-    const cta = page.locator("a", { hasText: "REQUEST FOR QUOTE" }).first();
+    const cta = page.locator("a", { hasText: "Discuss a project" }).first();
     const href = await cta.getAttribute("href");
     expect(href).toContain("/contact");
   });
 
-  test("VIEW HANGAR CTA links to projects", async ({ page }) => {
+  test("View hangar CTA links to projects", async ({ page }) => {
     await page.goto("/");
-    const cta = page.locator("a", { hasText: "VIEW HANGAR" }).first();
+    const cta = page.locator("a", { hasText: "View hangar" }).first();
     const href = await cta.getAttribute("href");
     expect(href).toContain("/projects");
   });
@@ -85,8 +85,8 @@ test.describe("Navigation — Project Filters", () => {
     await page.waitForLoadState("networkidle");
     // Wait for hydration so filter buttons appear
     await page.waitForTimeout(1000);
-    const filters = page.locator("button").filter({ hasText: /ALL|OPERATIONAL|IN DEVELOPMENT|RESEARCH/ });
-    expect(await filters.count()).toBeGreaterThanOrEqual(2);
+    const filters = page.locator("button").filter({ hasText: /All|Client reviews|VTOL & airframes|Hardware & avionics|Autonomy & perception/ });
+    expect(await filters.count()).toBeGreaterThanOrEqual(3);
   });
 
   test("clicking a filter reduces visible projects", async ({ page }) => {
@@ -95,26 +95,21 @@ test.describe("Navigation — Project Filters", () => {
     await page.waitForTimeout(500);
     const allCards = await page.locator("article").count();
 
-    // Click a specific filter (not ALL)
-    const filterBtn = page.locator("button").filter({ hasText: "RESEARCH" });
-    if ((await filterBtn.count()) > 0) {
-      await filterBtn.first().click();
-      await page.waitForTimeout(500);
-      const filteredCards = await page.locator("article").count();
-      // Should either equal all (if all are research) or less
-      expect(filteredCards).toBeLessThanOrEqual(allCards);
-    }
+    await page.getByRole("button", { name: /Client reviews/ }).click();
+    await expect(page.locator("article")).toHaveCount(1);
+    await expect(page.locator("article")).toContainText("UCLA");
+    expect(allCards).toBeGreaterThan(1);
   });
 
   test("ALL filter shows all projects", async ({ page }) => {
     await page.goto("/projects/");
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(500);
-    const allBtn = page.locator("button").filter({ hasText: "ALL" }).first();
+    const allBtn = page.getByRole("button", { name: /^All/ });
     await allBtn.click();
     await page.waitForTimeout(500);
     const cardCount = await page.locator("article").count();
-    expect(cardCount).toBeGreaterThanOrEqual(4);
+    expect(cardCount).toBeGreaterThanOrEqual(8);
   });
 });
 

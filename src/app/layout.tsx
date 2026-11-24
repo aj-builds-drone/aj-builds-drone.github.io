@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import ClientOverlays from "@/components/ClientOverlays";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | AJ Builds Drone",
   },
   description:
-    "FAA Part 107 certified drone contractor & Sr. FPGA Engineer. Custom UAV builds, PX4/ArduPilot integration, computer vision & SLAM, Gazebo simulation, and FPGA-based embedded systems. Austin TX — operating globally. Request a free quote today.",
+    "FAA Part 107 certified drone contractor & Sr. FPGA Engineer. Custom UAV builds, PX4/ArduPilot integration, computer vision & SLAM, Gazebo simulation, and FPGA-based embedded systems. Austin TX — operating globally. Paid design consultation and scoped engineering contracts.",
   keywords: [
     "drone contractor Austin TX",
     "custom drone builder",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "AJ Builds Drone",
     title: "AJ Builds Drone | Custom UAV Systems Contractor — Austin, TX",
     description:
-      "FAA Part 107 certified. Custom UAV builds, PX4 integration, computer vision & SLAM, Gazebo simulation, and FPGA embedded systems. From simulation to maiden flight. Get a free quote.",
+      "FAA Part 107 certified. Custom UAV builds, PX4 integration, computer vision & SLAM, Gazebo simulation, and FPGA embedded systems. From simulation to maiden flight. Discuss a paid design review.",
     images: [
       {
         url: "/og-home.jpg",
@@ -228,62 +228,6 @@ const jsonLd = {
       description: "Custom UAV systems contractor — from simulation to maiden flight.",
       publisher: { "@id": `${siteUrl}/#business` },
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${siteUrl}/#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/projects/` },
-        { "@type": "ListItem", position: 3, name: "Services", item: `${siteUrl}/services/` },
-        { "@type": "ListItem", position: 4, name: "Contact", item: `${siteUrl}/contact/` },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${siteUrl}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What types of drones does AJ Builds Drone build?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We build custom multirotor, fixed-wing, and VTOL UAV platforms for research, inspection, and agriculture. Each platform is designed around your specific payload and mission requirements, from sensor selection through maiden flight.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you work with university research labs?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes — university partnerships are a core focus. We provide grant proposal support (equipment specs, BOMs, budget justifications for NSF/DOE/USDA), custom platform design, automated data pipelines, and ongoing technical support throughout your research timeline.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What certifications do you hold?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "FAA Part 107 Remote Pilot Certificate for commercial drone operations, M.S. in Electrical & Computer Engineering from Mississippi State University, and Sr. FPGA Systems Engineer experience at AMD/Xilinx.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is your service area?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Based in Austin, TX but operating globally. We can ship custom platforms or deploy on-site anywhere, and remote consulting and data pipeline development can be done from anywhere.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can you help with grant proposals?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Absolutely. We provide detailed equipment specifications, bills of materials, budget justifications, and technical methodology text formatted for NSF, DOE, USDA, and NASA grant applications.",
-          },
-        },
-      ],
-    },
   ],
 };
 
@@ -295,8 +239,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="dns-prefetch" href="https://api.github.com" />
-        <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

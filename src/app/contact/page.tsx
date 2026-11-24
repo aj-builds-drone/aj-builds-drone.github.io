@@ -2,21 +2,13 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { SectionHeader } from "@/components/HUDElements";
-import VideoBackground from "@/components/VideoBackground";
-
 const FORMSUBMIT_URL =
   "https://formsubmit.co/ajax/9dc23f5c5eb6fba941487190ff80294b";
 
 const serviceOptions = [
-  "Custom Hardware Integration",
-  "Computer Vision & SLAM",
-  "Digital Twin & Gazebo Simulation",
-  "FPGA & Embedded Systems",
-  "Research Platform Prototyping",
-  "Curriculum Development Support",
-  "Competition Team Consulting",
-  "Other (describe in message)",
+  "Paid design consultation",
+  "Contract engineering",
+  "Help defining the scope",
 ];
 
 const budgetRanges = [
@@ -46,14 +38,14 @@ export default function ContactPage() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
+    "idle",
   );
   const [refId, setRefId] = useState("");
 
   function handleChange(
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
@@ -77,13 +69,13 @@ export default function ContactPage() {
     payload.append("message", formData.message);
     payload.append(
       "_subject",
-      `Drone RFQ: ${formData.service || "General Inquiry"} [${ref}]`
+      `Drone RFQ: ${formData.service || "General Inquiry"} [${ref}]`,
     );
     payload.append("_captcha", "false");
     payload.append("_template", "box");
     payload.append(
       "_autoresponse",
-      `Thank you for contacting AJ Builds Drone!\n\nYour RFQ (REF: ${ref}) has been received. We'll review your project requirements and respond within 24 hours with a preliminary scope assessment.\n\nIn the meantime, feel free to check out our recent builds at https://aj-builds-drone.github.io/projects/\n\n— AJ Builds Drone | aj-builds-drone.github.io`
+      `Thank you for contacting AJ Builds Drone!\n\nYour RFQ (REF: ${ref}) has been received. We'll review your project requirements and follow up about scope and fees.\n\nIn the meantime, feel free to check out our recent builds at https://aj-builds-drone.github.io/projects/\n\n— AJ Builds Drone | aj-builds-drone.github.io`,
     );
 
     try {
@@ -103,19 +95,15 @@ export default function ContactPage() {
   return (
     <div className="pt-24 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Page Header */}
-        <div className="mb-6 relative overflow-hidden rounded-lg">
-          <VideoBackground mp4="/videos/drone-closeup.mp4" webm="/videos/drone-closeup.webm" poster="/videos/posters/drone-closeup.jpg" opacity={0.06} />
-          <div className="font-mono text-xs tracking-[0.3em] text-accent-green mb-4">
-            ▸ SECURE CHANNEL OPEN
-          </div>
-          <SectionHeader
-            code="RFQ"
-            title="REQUEST FOR QUOTE"
-            as="h1"
-            subtitle="Submit your project requirements. All inquiries receive a response within 24 hours with a preliminary scope assessment."
-          />
-        </div>
+        <header className="mb-10">
+          <p className="eyebrow">Project inquiries</p>
+          <h1 className="text-4xl font-semibold">Discuss a project</h1>
+          <p className="lede">
+            Tell me what your aircraft needs to do and where you need help. I’ll
+            reply with the scope and fee for a consultation or engineering
+            contract.
+          </p>
+        </header>
 
         {status === "sent" ? (
           <motion.div
@@ -127,13 +115,11 @@ export default function ContactPage() {
               <span className="text-accent-green text-2xl">✓</span>
             </div>
             <h2 className="font-mono text-xl font-bold tracking-wider mb-3">
-              TRANSMISSION RECEIVED
+              Inquiry received
             </h2>
             <p className="text-text-secondary max-w-md mx-auto mb-4 text-base leading-relaxed">
-              Thank you for contacting AJ Builds Drone! Your RFQ has been logged
-              and a confirmation has been sent to{" "}
-              <strong className="text-foreground">{formData.email}</strong>.
-              Expect a preliminary scope assessment within 24 hours.
+              Thank you for the project brief. I’ll follow up at{" "}
+              <strong>{formData.email}</strong> to discuss scope and fees.
             </p>
             <p className="font-mono text-xs text-accent-green tracking-widest">
               REF: {refId}
@@ -141,34 +127,25 @@ export default function ContactPage() {
           </motion.div>
         ) : (
           <motion.form
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             onSubmit={handleSubmit}
-            className="osd-card rounded-lg overflow-hidden hud-corners"
+            className="rounded-lg border border-border-dim bg-surface overflow-hidden"
           >
-            {/* Form Header */}
-            <div className="flex items-center justify-between px-6 py-3 border-b border-border-dim bg-elevated/50">
-              <span className="font-mono text-xs tracking-widest text-text-secondary">
-                RFQ//SUBMISSION_FORM
-              </span>
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-accent-green pulse-green" />
-                <span className="font-mono text-xs text-accent-green tracking-wider">
-                  READY
-                </span>
-              </div>
-            </div>
-
             <div className="p-6 md:p-8 space-y-6">
               {/* Contact Info Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                    // FULL NAME *
+                  <label
+                    htmlFor="name"
+                    className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                  >
+                    Name *
                   </label>
                   <input
                     type="text"
+                    id="name"
                     name="name"
                     required
                     value={formData.name}
@@ -178,11 +155,15 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                    // ORGANIZATION
+                  <label
+                    htmlFor="org"
+                    className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                  >
+                    Organization
                   </label>
                   <input
                     type="text"
+                    id="org"
                     name="org"
                     value={formData.org}
                     onChange={handleChange}
@@ -194,11 +175,15 @@ export default function ContactPage() {
 
               {/* Email */}
               <div>
-                <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                  // EMAIL ADDRESS *
+                <label
+                  htmlFor="email"
+                  className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                >
+                  Email *
                 </label>
                 <input
                   type="email"
+                  id="email"
                   name="email"
                   required
                   value={formData.email}
@@ -211,16 +196,19 @@ export default function ContactPage() {
               {/* Service / Budget / Timeline Row */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                    // SERVICE REQUIRED *
+                  <label
+                    htmlFor="service"
+                    className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                  >
+                    Engagement type *
                   </label>
                   <select
+                    id="service"
                     name="service"
                     required
-                    aria-label="Service required"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors cursor-pointer"
                   >
                     <option value="">Select service…</option>
                     {serviceOptions.map((s) => (
@@ -231,15 +219,19 @@ export default function ContactPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                    // BUDGET RANGE
+                  <label
+                    htmlFor="budget"
+                    className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                  >
+                    Budget range
                   </label>
                   <select
+                    id="budget"
                     name="budget"
                     aria-label="Budget range"
                     value={formData.budget}
                     onChange={handleChange}
-                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors cursor-pointer"
                   >
                     <option value="">Select range…</option>
                     {budgetRanges.map((b) => (
@@ -250,15 +242,19 @@ export default function ContactPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                    // TIMELINE
+                  <label
+                    htmlFor="timeline"
+                    className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                  >
+                    Timeline
                   </label>
                   <select
+                    id="timeline"
                     name="timeline"
                     aria-label="Timeline"
                     value={formData.timeline}
                     onChange={handleChange}
-                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors appearance-none cursor-pointer"
+                    className="w-full bg-background border border-border-dim rounded px-4 py-3 font-mono text-sm text-foreground focus:outline-none focus:border-accent-orange transition-colors cursor-pointer"
                   >
                     <option value="">Select timeline…</option>
                     {timelineOptions.map((t) => (
@@ -272,10 +268,14 @@ export default function ContactPage() {
 
               {/* Message */}
               <div>
-                <label className="block font-mono text-xs tracking-widest text-accent-orange mb-2">
-                  // PROJECT DESCRIPTION *
+                <label
+                  htmlFor="message"
+                  className="block font-mono text-xs tracking-widest text-accent-orange mb-2"
+                >
+                  Project brief *
                 </label>
                 <textarea
+                  id="message"
                   name="message"
                   required
                   rows={6}
@@ -290,7 +290,7 @@ export default function ContactPage() {
               {status === "error" && (
                 <div className="bg-accent-red/10 border border-accent-red/30 rounded px-4 py-3">
                   <p className="font-mono text-sm text-accent-red">
-                    ⚠ TRANSMISSION FAILED — Please try again or email directly
+                    Your inquiry could not be sent. Please try again or email me
                     at ajayadesign@gmail.com
                   </p>
                 </div>
@@ -327,10 +327,10 @@ export default function ContactPage() {
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         />
                       </svg>
-                      TRANSMITTING…
+                      Sending…
                     </>
                   ) : (
-                    <>▶ TRANSMIT RFQ</>
+                    <>Send inquiry</>
                   )}
                 </button>
               </div>
@@ -338,46 +338,12 @@ export default function ContactPage() {
           </motion.form>
         )}
 
-        {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-          {[
-            {
-              label: "EMAIL",
-              value: "ajayadesign@gmail.com",
-              icon: "✉",
-            },
-            {
-              label: "LOCATION",
-              value: "AUSTIN, TX — GLOBAL OPS",
-              icon: "◈",
-            },
-            {
-              label: "STATUS",
-              value: "ACCEPTING CONTRACTS",
-              icon: "◉",
-              accent: true,
-            },
-          ].map((card) => (
-            <div
-              key={card.label}
-              className="bg-surface border border-border-dim rounded-lg px-5 py-4 flex items-center gap-4"
-            >
-              <span className="text-xl">{card.icon}</span>
-              <div>
-                <span className="block font-mono text-xs text-text-secondary tracking-widest">
-                  {card.label}
-                </span>
-                <span
-                  className={`block font-mono text-sm tracking-wider ${
-                    card.accent ? "text-accent-green" : "text-foreground"
-                  }`}
-                >
-                  {card.value}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="mt-6">
+          Prefer email?{" "}
+          <a className="inline-link" href="mailto:ajayadesign@gmail.com">
+            ajayadesign@gmail.com
+          </a>
+        </p>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import AssemblyViewer from "@/components/AssemblyViewer";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,19 +40,15 @@ const STATS = [
 ];
 
 const FLIGHT = [
-  ["Stands on its tail", "four PETG feet on the fin tips, nose up, belly toward where it will fly"],
-  ["Climbs like a rocket", "both props pull it straight up; PX4 steers the hover with differential thrust and the elevons in the slipstream"],
-  ["Pitches over", "in 2.5 s it tips onto its belly and is flying on the wing at 12 m/s or more"],
-  ["Flies like a plane", "a reflexed, swept flying wing at 17 m/s; the elevons pitch and roll it, the fins keep it straight"],
-  ["Zooms up and hovers", "it slows on the wing, then pitches up holding 85 % thrust, climbing off its speed into the hover"],
-  ["Drops the parcel", "the bay door lets go and the parcel slides down a 45° ramp and out of the belly"],
-  ["Lands on its feet", "it zooms into the hover again near home and comes straight down, slowing to 0.4 m/s, back on its tail"],
+  ["Vertical takeoff", "Both propellers lift the aircraft from its tail"],
+  ["Wing-borne cruise", "The aircraft pitches forward and the wing carries the load"],
+  ["Delivery", "The aircraft returns to hover and releases the parcel from its center bay"],
 ];
 
 const MOVES = [
-  { name: "transition", title: "Rocket to plane", text: "Standing on its tail, it pitches over onto its belly and flies on the wing." },
+  { name: "transition", title: "Transition to cruise", text: "Standing on its tail, it pitches over onto its belly and flies on the wing." },
   { name: "drop", title: "Hover delivery", text: "It lifts into the hover, the door swings open, and the parcel slides down the ramp to the ground." },
-  { name: "burst", title: "Burst view", text: "44 printed parts, the carbon tubes and the equipment inside." },
+  { name: "burst", title: "Exploded assembly", text: "44 printed parts, the carbon tubes and the equipment inside." },
   { name: "battery", title: "Battery change", text: "The nose cap comes off and the pack slides out through the nose ring." },
 ];
 
@@ -64,73 +61,48 @@ const SIM_RESULTS = [
   { item: "Landing", result: "Touched down at 0.4 m/s, 0.1 m from home, standing on its tail" },
 ];
 
-const PROCESS = [
-  { step: "Premortem", text: "We assume the first build crashed and work back through every way it could have, with numbers from the design files. Every finding gets a fix and, where it can, a check in the gate." },
-  { step: "Design gate", text: "23 automated checks on every change: fit, balance, thrust, hover control, loads and the PX4 setup. Nothing is printed until all of them pass." },
-  { step: "Simulation", text: "The whole mission in PX4 and Gazebo, on a physics model generated from the design, on an end-of-flight pack and a full one. Problems show up as log plots, not as wreckage." },
-  { step: "Measure, then fly", text: "Weighed parts, a thrust stand and a tethered hover replace the estimates before the first free flight." },
-];
-
-const AREAS = ["Pitch stability", "Thrust and battery", "Hover control", "Structure", "Servo torque", "Tipping over", "Compass and wiring", "Battery heat", "Flight software"];
-
-const NUMBERS = [
+const DESIGN_MARGINS = [
   { item: "Static margin (worst case)", value: "8.1 % (4.2 %)" },
-  { item: "Thrust reserve at 20 % charge", value: "1.64×" },
-  { item: "Hover wind, face on / edge on", value: "4.7 / 13.4 m/s" },
-  { item: "Back transition to a slow hover", value: "2.0–2.9 s" },
-  { item: "Elevon servo torque margin", value: "2.3" },
-  { item: "Tips over when standing past", value: "20°" },
-  { item: "Compass to power wiring", value: "204 mm" },
+  { item: "Thrust reserve @ 20 % SoC", value: "1.64×" },
+  { item: "Hover wind (face / edge)", value: "4.7 / 13.4 m/s" },
+  { item: "Elevon servo torque margin", value: "2.3×" },
+  { item: "Ground tip-over angle", value: "20°" },
+  { item: "Compass-to-power clearance", value: "204 mm" },
 ];
 
-const PIPELINE = [
-  { step: "params.py", text: "One parameter file holds every dimension." },
-  { step: "Vortex lattice", text: "Lift slope, neutral point, trim and stall, computed from the planform." },
-  { step: "Parts", text: "44 watertight solids: LW-PLA vase skins, PETG structure and feet, and bores that stay open in the slicer." },
-  { step: "Mass balance", text: "CG, static margin, hover thrust and PX4 airspeeds. The battery slides to the CG the wing needs; weighed parts replace the estimates." },
-  { step: "Propulsion", text: "Blade-element props, DC motors and a Li-ion pack: the thrust the battery can really pay for." },
-  { step: "Simulation model", text: "A Gazebo plugin with the same motors, full-envelope wing strips and slipstream, and both PX4 parameter sets, all from the same geometry and masses." },
-  { step: "Gate", text: "23 checks run before any filament is used." },
-  { step: "Slicing", text: "Three slicer projects for the two printers. Each part is sliced alone to choose its supports and brim, and every plate is audited down to its G-code." },
-];
-
-const GATE = [
-  ["Printability", "every part fits its printer's bed, and no vase skin overhangs past 45°"],
-  ["Fit", "no two parts or pieces of equipment overlap, and the carbon tubes run clear"],
-  ["Standing", "nothing but the feet within 5 mm of the ground; it falls over only past 18°"],
-  ["Balance", "static margin of 4–10 %, and at least 3 % with the props and mass-estimate errors"],
-  ["Power", "1.6× the hover thrust at 20 % charge, a motor flat out inside its rating, a front transition that loses at most 5 m"],
-  ["Hover control", "the elevons hold the hover face on to 4.5 m/s of wind, more than PX4's hover speed limit"],
-  ["Loads", "joiners, spars, booms, fin rods and fin skins; servo torque in hand"],
-  ["PX4", "every parameter the files set exists in PX4 v1.17 or the patch"],
-  ["Simulation model", "every link's inertia is one Gazebo accepts"],
-  ["Freshness", "the viewer and the simulation files match the current design"],
-];
-
-const NEXT_STEPS = [
-  "Print, starting with the flow-test skin (LW-PLA 01), then a wing panel with its PETG pod rib and spigot bands, weighed against the estimate.",
-  "Thrust-stand a motor with its prop on this pack, and put the measured throttles into the PX4 parameter file.",
-  "Weigh every part into measured.json, rebuild, and balance the finished aircraft on the CG it gives. Bond the tubes, then a 3 g sandbag test and a drop test onto the feet.",
-  "Build PX4 v1.17 with the patch, load the parameters, test every output with the props off, then a tethered hover.",
+const GATE_CHECKS = [
+  ["Printability", "Every part fits its printer bed; zero LW-PLA vase skins overhang past 32°."],
+  ["Clearance & Fit", "Zero overlap across 44 printed solids, avionics, and carbon spars/booms."],
+  ["Aerodynamic Balance", "Static margin stays within 4–10 % (≥ 3 % worst-case with mass tolerances)."],
+  ["Propulsion Reserve", "≥ 1.6× hover thrust remaining at 20 % battery charge; motors within thermal rating."],
+  ["Hover Authority", "Slipstream-immersed elevons hold attitude face-on up to 4.5 m/s wind."],
+  ["Autopilot & SITL Sync", "Every generated PX4 v1.17 parameter and Gazebo link inertia passes schema checks."],
 ];
 
 const PRINT_JOBS = [
-  ["Kobra X · LW-PLA skins", "15 plates, one vase-mode skin each: 167 g, about 29½ hours"],
-  ["Kobra X · LW-PLA fins", "two plates, one fin each with two walls: 55 g, about 11 hours"],
-  ["Kobra S1 · PETG", "6 plates, one per assembly group: 398 g with 87 g of support, about 18½ hours"],
-  ["Audited", "supports only under the 17 parts that need them and none inside a carbon tube's bore, brims clear of the next part, and every plate re-sliced from its project and compared"],
+  ["Kobra X · LW-PLA skins", "15 plates, one vase-mode skin each · 167 g · ~29.5 hrs"],
+  ["Kobra X · LW-PLA fins", "2 plates, dual-wall vertical fins · 55 g · ~11 hrs"],
+  ["Kobra S1 · PETG structure", "6 plates by subassembly · 398 g (+87 g support) · ~18.5 hrs"],
+  ["G-code audit", "Supports restricted to 17 parts with zero support material inside carbon-spar bores."],
+];
+
+const NEXT_STEPS = [
+  "Print the LW-PLA flow-calibration skin and one wing panel + PETG pod rib to weigh against modeled mass.",
+  "Static-test one 2814 900KV motor + 11×6 prop on the 4S1P P50B pack on the thrust stand and update PX4 hover throttle.",
+  "Record actual part weights into measured.json, verify CG balance, bond carbon spars, and run a 3 g static wing sandbag test.",
+  "Flash PX4 v1.17 with the back-transition patch, verify elevon phasing props-off, and execute a tethered hover.",
 ];
 
 const HARDWARE = [
-  "Pixhawk 6C Mini running PX4 v1.17 (Duo Tailsitter) with a back-transition patch",
-  "2 × 2814 900 KV on 11 × 6 props, ahead of the leading edge",
-  "2 × 40 A ESCs in the nacelles, 6 V servo BEC, 4S1P Molicel P50B 21700 pack (72 Wh)",
-  "2 metal-gear elevon servos (6 kg·cm), a bay-latch servo",
-  "M10 GPS + compass, digital airspeed sensor with pitot, ELRS",
-  "LW-PLA vase skins, PETG structure and feet, carbon spars, booms and fin rods",
+  "Pixhawk 6C Mini running PX4 v1.17 (Duo Tailsitter + custom back-transition patch)",
+  "2 × 2814 900KV motors on 11 × 6 props ahead of the leading edge",
+  "2 × 40 A ESCs in nacelles + 6 V servo BEC + 4S1P Molicel P50B 21700 pack (72 Wh)",
+  "2 × metal-gear elevon servos (6 kg·cm) + center-bay payload latch servo",
+  "M10 GPS + compass, digital pitot airspeed sensor, ELRS link",
+  "LW-PLA vase skins, PETG structural ribs/feet, carbon spars, booms & fin rods",
 ];
 
-const STACK = ["Python", "manifold3d", "NumPy", "SciPy", "PX4", "Gazebo Harmonic", "C++", "three.js"];
+const STACK = ["Python", "manifold3d", "NumPy", "SciPy", "PX4 v1.17", "Gazebo Harmonic", "C++", "three.js"];
 
 function Animation({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
   return (
@@ -160,22 +132,6 @@ function Figure({ children, caption }: { children: ReactNode; caption: ReactNode
   );
 }
 
-function Bullets({ items, end = "." }: { items: string[][]; end?: string }) {
-  return (
-    <ul className="space-y-3">
-      {items.map(([name, text]) => (
-        <li key={name} className="flex items-start gap-2 text-sm text-text-secondary">
-          <span className="text-border-bright font-mono shrink-0">├─</span>
-          <span>
-            <span className="text-foreground font-semibold">{name}:</span> {text}
-            {end}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function BwbVtolPage() {
   return (
     <div className="pt-24 pb-16">
@@ -191,13 +147,13 @@ export default function BwbVtolPage() {
           code="BWB"
           title="BLENDED-WING TAILSITTER"
           as="h1"
-          subtitle="Takes off like a rocket, flies like a plane. A 3D-printed flying wing with two props and nothing that tilts, built to fly a 250 g parcel out, drop it from a hover and come home."
+          subtitle="A twin-propeller flying wing designed to carry a 250 g parcel. A full delivery mission was tested in PX4 and Gazebo."
         />
 
         {/* Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-8">
-          <div className="lg:col-span-3 osd-card rounded-lg overflow-hidden hud-corners">
-            <Animation name="turntable" alt="The blended-wing tailsitter turning on a turntable: a flying wing with two props ahead of its leading edge and fins through its wing tips" eager />
+          <div className="lg:col-span-3">
+            <AssemblyViewer model="bwb-vtol" title="Blended-wing tailsitter" preview={<Animation name="turntable" alt="The blended-wing tailsitter turning on a turntable: a flying wing with two props ahead of its leading edge and fins through its wing tips" eager />} />
           </div>
           <div className="lg:col-span-2 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
@@ -215,22 +171,6 @@ export default function BwbVtolPage() {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="max-w-3xl space-y-4 text-text-secondary leading-relaxed mb-24">
-          <p>
-            Two motors on carbon booms sit ahead of a blended wing body. There are no tilting nacelles or
-            third motor: the whole aircraft turns between hover and cruise. It stands on its tail, climbs
-            straight up on the two props, pitches over onto its belly and flies as a reflexed, swept flying
-            wing under PX4. To deliver it hovers again, and the parcel slides out of a bay that sits on the
-            centre of gravity.
-          </p>
-          <p>
-            The skin is printed in LW-PLA in vase mode, over PETG rings, ribs, nacelles and feet and carbon
-            spars. Every part, the mass balance, the Gazebo model and the PX4 parameters come from one
-            parameter file. A gate checks fits, balance, thrust, hover control and loads before anything is
-            printed, and a premortem worked through every way the first build could fail.
-          </p>
         </div>
 
         {/* How it flies */}
@@ -267,7 +207,7 @@ export default function BwbVtolPage() {
 
         {/* Animations */}
         <section className="mb-24">
-          <SectionHeader code="MOV" title="SEE IT MOVE" subtitle="Rendered from the same model the print files come from." />
+          <SectionHeader code="MOV" title="AIRFRAME MOTION" subtitle="Design renders show the moving parts and service access." />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {MOVES.map((m) => (
               <Figure
@@ -292,7 +232,7 @@ export default function BwbVtolPage() {
             title="A DELIVERY, IN SIMULATION"
             subtitle="PX4 v1.17 software-in-the-loop with Gazebo Harmonic, flying a model generated from the design with this airframe's own PX4 settings."
           />
-          <Figure caption="The whole delivery, filmed by a chase camera in Gazebo: real time for the take-off, the transitions, the drop and the touchdown, sped up for the hover descents and the circuit. Every check passes, on the end-of-flight pack and on a full one.">
+          <Figure caption="Gazebo chase footage follows takeoff, transition, payload release and return to the landing point.">
             <video controls preload="none" playsInline poster={`${MEDIA}/sim_poster.webp`} className="block w-full h-auto bg-black">
               <source src={`${MEDIA}/sim_flight.mp4`} type="video/mp4" />
             </video>
@@ -311,22 +251,9 @@ export default function BwbVtolPage() {
                   ))}
                 </dl>
               </div>
-              <div className="text-text-secondary text-sm leading-relaxed space-y-3">
-                <p>
-                  <span className="text-foreground font-semibold">A model built for a tailsitter.</span> Gazebo&apos;s
-                  stock wing and motor models stall into nothing at high angles and have no slipstream, so the
-                  aircraft gets its own plugin. The motors are DC machines on a sagging Li-ion pack, driving
-                  props from the blade-element model. The wing is cut into strips that keep the vortex
-                  lattice&apos;s neutral point and blend into a flat plate past the stall. Every strip behind a
-                  prop feels its slipstream, which is how the elevons steer the hover.
-                </p>
-                <p>
-                  <span className="text-foreground font-semibold">The patch.</span> The simulation found that
-                  stock PX4 cannot bring this wing out of cruise into the hover. A small change to its
-                  tailsitter code adds one parameter: it holds the thrust through the pitch-up, so the aircraft
-                  zooms into the hover. Stock behaviour stays the default.
-                </p>
-              </div>
+              <p className="text-text-secondary text-sm leading-relaxed">
+                A custom Gazebo model captured propeller airflow over the elevons during hover. Simulated deliveries exposed a control problem as the aircraft slowed for release, which informed a revision to the PX4 back transition.
+              </p>
             </div>
             <Figure caption="What PX4 logged on the delivery flight: altitude, airspeed, motors, nose angle and the elevons. The orange line is the parcel release.">
               <Image
@@ -334,86 +261,9 @@ export default function BwbVtolPage() {
                 alt="PX4 flight log plots from the simulated delivery flight"
                 width={1210}
                 height={1210}
-                className="block w-full h-auto bg-white"
+                className="block w-full h-auto bg-[#0f141a]"
               />
             </Figure>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="mb-24">
-          <SectionHeader
-            code="ENG"
-            title="ENGINEERED BEFORE IT'S BUILT"
-            subtitle="Every airframe goes through the same steps before any filament is used: we try to crash it on paper and in simulation first."
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-            <div className="lg:col-span-3 border border-border-dim rounded-lg bg-surface p-5 hud-corners">
-              <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-4">{"// THE PROCESS"}</h3>
-              <ol className="space-y-4">
-                {PROCESS.map((p, i) => (
-                  <li key={p.step} className="flex gap-4">
-                    <span className="font-mono text-xs text-accent-green pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <span className="block font-mono text-sm tracking-wider text-foreground">{p.step}</span>
-                      <span className="block text-sm text-text-secondary">{p.text}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <h3 className="font-mono text-xs tracking-widest text-accent-orange mt-6 mb-3">{"// WHAT THE PREMORTEM COVERS"}</h3>
-              <ul className="flex flex-wrap gap-1.5">
-                {AREAS.map((a) => (
-                  <li key={a} className="px-2 py-0.5 bg-accent-green/5 border border-accent-green/20 rounded text-[11px] font-mono text-accent-green tracking-wider">
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-2 space-y-4">
-              <div className="border border-border-dim rounded-lg bg-surface p-5">
-                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// KEY MARGINS"}</h3>
-                <dl className="divide-y divide-border-dim">
-                  {NUMBERS.map((r) => (
-                    <div key={r.item} className="grid grid-cols-5 gap-3 py-2 text-sm">
-                      <dt className="col-span-3 text-text-secondary">{r.item}</dt>
-                      <dd className="col-span-2 font-mono text-foreground text-right">{r.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <p className="text-text-secondary text-sm leading-relaxed">
-                The numbers come from the design files, a blade-element model of the props with a DC model of
-                each motor and a Li-ion pack, and the simulation&apos;s own aerodynamics. The ones that must hold
-                are checks in the gate.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Design as code */}
-        <section className="mb-24">
-          <SectionHeader
-            code="CAD"
-            title="DESIGNED AS CODE"
-            subtitle="Change one number and a single command rebuilds every part, the balance, the viewer and the simulation model, then re-runs the checks."
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ol className="space-y-3">
-              {PIPELINE.map((p, i) => (
-                <li key={p.step} className="flex gap-4 border border-border-dim rounded-lg bg-surface px-4 py-3">
-                  <span className="font-mono text-xs text-accent-green pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <span className="block font-mono text-sm tracking-wider text-foreground">{p.step}</span>
-                    <span className="block text-sm text-text-secondary">{p.text}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="border border-border-dim rounded-lg bg-surface p-5 hud-corners">
-              <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// WHAT THE GATE CHECKS"}</h3>
-              <Bullets items={GATE} end="" />
-            </div>
           </div>
         </section>
 
@@ -437,46 +287,89 @@ export default function BwbVtolPage() {
         <section className="mb-24">
           <SectionHeader
             code="PRT"
-            title="PRINT-READY"
-            subtitle="Sliced: three slicer projects, one plate per print, each named for its filament. A Kobra X prints the 17 LW-PLA skins and a Kobra S1 the 27 PETG parts. Every part fits its bed and no skin overhangs more than 32°."
+            title="PRINT-READY &amp; VERIFICATION GATE"
+            subtitle="Three automated slicer projects across two printers, gated by 23 geometric, aerodynamic, and G-code checks before any filament is used."
           />
-          <Figure caption="The 27 PETG parts in the orientation they print in.">
+          <Figure caption="The 27 PETG structural parts laid out in their saved print orientation.">
             <Image src={`${MEDIA}/print_petg.webp`} alt="The PETG parts laid out in their print orientation" width={1600} height={1000} className="block w-full h-auto" />
           </Figure>
-          <div className="mt-6 max-w-3xl">
-            <Bullets items={PRINT_JOBS} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <div className="border border-border-dim rounded-lg bg-surface p-5">
+              <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// 23-CHECK GATE & PREMORTEM MARGINS"}</h3>
+              <dl className="grid grid-cols-2 gap-2.5 mb-5">
+                {DESIGN_MARGINS.map((m) => (
+                  <div key={m.item} className="rounded border border-border-dim bg-background px-3 py-2.5">
+                    <dt className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">{m.item}</dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold text-accent-green">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="space-y-2 text-xs text-text-secondary leading-relaxed">
+                {GATE_CHECKS.map(([label, desc]) => (
+                  <li key={label} className="flex items-start gap-2">
+                    <span className="text-accent-green font-mono shrink-0">✓</span>
+                    <span><strong className="text-foreground">{label}:</strong> {desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border border-border-dim rounded-lg bg-surface p-5 flex flex-col justify-between">
+              <div>
+                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// SLICER PLATE BREAKDOWN"}</h3>
+                <ul className="space-y-3 text-sm text-text-secondary leading-relaxed">
+                  {PRINT_JOBS.map(([printer, detail]) => (
+                    <li key={printer} className="border-b border-border-dim pb-2.5 last:border-0">
+                      <span className="font-mono text-xs text-foreground block mb-0.5">{printer}</span>
+                      <span className="text-xs">{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="font-mono text-[11px] text-text-secondary mt-4 pt-3 border-t border-border-dim">
+                Single source of truth: <code className="text-accent-green">params.py</code> drives vortex-lattice aero, CAD solids, mass balance, Gazebo SDF, and PX4 parameters.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Status */}
+        {/* Status, BOM & Next Steps */}
         <section className="mb-16">
-          <SectionHeader code="NXT" title="STATUS + NEXT STEPS" subtitle="Designed, put through a premortem, flown in simulation and sliced. Printing next." />
+          <SectionHeader
+            code="NXT"
+            title="HARDWARE STACK &amp; VALIDATION PLAN"
+            subtitle="Designed, verified against a 23-point gate, flown through full delivery in PX4 SITL, and sliced. Physical bench &amp; flight validation next."
+          />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ol className="space-y-3">
-              {NEXT_STEPS.map((s, i) => (
-                <li key={s} className="flex gap-4 text-sm text-text-secondary leading-relaxed">
-                  <span className="font-mono text-xs text-accent-green pt-0.5">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="space-y-6">
+            <div className="border border-border-dim rounded-lg bg-surface p-5">
+              <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// PRE-MAIDEN TEST SEQUENCE"}</h3>
+              <ol className="space-y-3">
+                {NEXT_STEPS.map((s, i) => (
+                  <li key={s} className="flex gap-3.5 text-sm text-text-secondary leading-relaxed">
+                    <span className="font-mono text-xs text-accent-green pt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="border border-border-dim rounded-lg bg-surface p-5 space-y-6">
               <div>
-                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-2">{"// HARDWARE"}</h3>
-                <ul className="space-y-1">
+                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-3">{"// BILL OF MATERIALS"}</h3>
+                <ul className="space-y-1.5">
                   {HARDWARE.map((h) => (
                     <li key={h} className="flex items-start gap-2 text-xs text-text-secondary font-mono">
-                      <span className="text-border-bright mt-0.5 shrink-0">├─</span>
-                      {h}
+                      <span className="text-accent-green mt-0.5 shrink-0">▸</span>
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-2">{"// SOFTWARE STACK"}</h3>
+                <h3 className="font-mono text-xs tracking-widest text-accent-orange mb-2.5">{"// ENGINEERING & SOFTWARE STACK"}</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {STACK.map((t) => (
-                    <span key={t} className="px-2 py-0.5 bg-accent-green/5 border border-accent-green/20 rounded text-[11px] font-mono text-accent-green tracking-wider">
+                    <span key={t} className="px-2.5 py-1 bg-background border border-border-dim rounded text-xs font-mono text-accent-green tracking-wider">
                       {t}
                     </span>
                   ))}

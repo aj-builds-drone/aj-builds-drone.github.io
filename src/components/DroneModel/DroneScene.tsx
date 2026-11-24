@@ -54,18 +54,26 @@ function LoadingFallback() {
 
 /* ── Main scene exported as dynamic (no SSR) ── */
 export default function DroneScene() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [useIllustration, setUseIllustration] = useState(true);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
-    setIsMobile(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    function handler() {
+      if (mq.matches) {
+        setUseIllustration(true);
+        return;
+      }
+      const gl = document.createElement("canvas").getContext("webgl2");
+      setUseIllustration(!gl);
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+    handler();
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
 
   /* ── Mobile: lightweight SVG drone instead of full WebGL ── */
-  if (isMobile) {
+  if (useIllustration) {
     return (
       <div
         className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
@@ -73,16 +81,16 @@ export default function DroneScene() {
       >
         <svg
           viewBox="0 0 200 200"
-          className="w-48 h-48 opacity-20 animate-float-gentle"
+          className="w-full h-full md:w-64 md:h-64 animate-float-gentle"
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* Center body */}
           <rect x="85" y="90" width="30" height="20" rx="4" fill="#333" stroke="#555" strokeWidth="1" />
           {/* Arms */}
-          <line x1="100" y1="95" x2="45" y2="50" stroke="#444" strokeWidth="3" strokeLinecap="round" />
-          <line x1="100" y1="95" x2="155" y2="50" stroke="#444" strokeWidth="3" strokeLinecap="round" />
-          <line x1="100" y1="105" x2="45" y2="150" stroke="#444" strokeWidth="3" strokeLinecap="round" />
-          <line x1="100" y1="105" x2="155" y2="150" stroke="#444" strokeWidth="3" strokeLinecap="round" />
+          <line x1="100" y1="95" x2="45" y2="50" stroke="#999" strokeWidth="3" strokeLinecap="round" />
+          <line x1="100" y1="95" x2="155" y2="50" stroke="#999" strokeWidth="3" strokeLinecap="round" />
+          <line x1="100" y1="105" x2="45" y2="150" stroke="#999" strokeWidth="3" strokeLinecap="round" />
+          <line x1="100" y1="105" x2="155" y2="150" stroke="#999" strokeWidth="3" strokeLinecap="round" />
           {/* Motor pods */}
           <circle cx="45" cy="50" r="8" fill="#222" stroke="#555" strokeWidth="1" />
           <circle cx="155" cy="50" r="8" fill="#222" stroke="#555" strokeWidth="1" />
@@ -123,7 +131,7 @@ export default function DroneScene() {
     >
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0.3, 1.8], fov: 40 }}
+        camera={{ position: [0, 0.8, 2.25], fov: 40 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent", pointerEvents: "none" }}
       >
@@ -135,7 +143,7 @@ export default function DroneScene() {
           <pointLight position={[0, -1, 0]} intensity={0.3} color="#FF5F1F" />
 
           {/* Environment for reflections */}
-          <Environment preset="night" />
+          <Environment files="/lighting/night.hdr" />
 
           {/* Drone with float + mouse tracking */}
           <MouseTracker>

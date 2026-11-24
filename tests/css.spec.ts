@@ -4,6 +4,8 @@
 import { test, expect } from "@playwright/test";
 
 const PAGES = [
+  { path: "/uaviq-high-tunnel/", name: "High-tunnel" },
+  { path: "/uaviq-high-tunnel/option-b/", name: "Custom" },
   { path: "/", name: "Home" },
   { path: "/projects/", name: "Projects" },
   { path: "/services/", name: "Services" },
@@ -44,7 +46,7 @@ test.describe("CSS — Theme Variables", () => {
   test("monospace font is applied to nav brand", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    const brand = page.locator("nav").locator("span", { hasText: "AJ//DRONE" });
+    const brand = page.locator("nav").locator("span", { hasText: "AJ BUILDS" });
     const fontFamily = await brand.evaluate((el) => getComputedStyle(el).fontFamily);
     expect(fontFamily).toMatch(/mono|JetBrains|Courier|monospace/i);
   });
@@ -65,8 +67,8 @@ test.describe("CSS — Navbar", () => {
     await page.waitForLoadState("networkidle");
     const nav = page.locator("nav").first();
     const filter = await nav.evaluate((el) => {
-      const s = getComputedStyle(el);
-      return s.backdropFilter || (s as any).webkitBackdropFilter || "";
+      const s = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string };
+      return s.backdropFilter || s.webkitBackdropFilter || "";
     });
     expect(filter).toContain("blur");
   });
@@ -167,24 +169,6 @@ test.describe("CSS — Responsive: Tablet", () => {
       document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(overflow).toBe(false);
-  });
-});
-
-/* ─── Animation & Effects ─── */
-test.describe("CSS — Animations", () => {
-  test("scanline overlay exists", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    const overlay = page.locator(".scanline-overlay");
-    await expect(overlay).toBeAttached();
-  });
-
-  test("scanline overlay does not block interaction", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    const overlay = page.locator(".scanline-overlay");
-    const pe = await overlay.evaluate((el) => getComputedStyle(el).pointerEvents);
-    expect(pe).toBe("none");
   });
 });
 

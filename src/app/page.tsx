@@ -8,12 +8,15 @@ import GitHubActivity from "@/components/GitHubActivity";
 import DroneBuilder from "@/components/DroneBuilder/DroneBuilder";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
 import VideoBackground from "@/components/VideoBackground";
-import { getProjects } from "@/lib/getProjects";
+import { getHangarProjects, getVideoBuilds } from "@/lib/getProjects";
 import ProjectCard from "@/components/ProjectCard";
 import Link from "next/link";
 
 export default async function Home() {
-  const projects = await getProjects();
+  const [projects, videoBuilds] = await Promise.all([getHangarProjects(), getVideoBuilds()]);
+  const reel = videoBuilds.map(({ slug, title, category, youtubeId, summary, poster }) => (
+    { slug, title, category, youtubeId, summary, poster }
+  ));
   const featured = projects.slice(0, 3);
 
   return (
@@ -21,70 +24,8 @@ export default async function Home() {
       {/* Hero */}
       <HeroSection />
 
-      {/* Operator Credentials & Stats */}
-      <CredentialsSection />
-
-      {/* For Researchers */}
-      <section className="py-24 border-t border-border-dim">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="font-mono text-xs text-accent-green tracking-widest">[RSR]</span>
-            <div className="h-px flex-1 bg-gradient-to-r from-accent-green/50 to-transparent" />
-          </div>
-          <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-4">FOR RESEARCHERS</h2>
-          <p className="text-text-secondary max-w-2xl mb-8">
-            Purpose-built UAV platforms designed for academic research labs. We support you from grant proposal through deployment.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: "▣", title: "Grant Proposal Support", desc: "Equipment specs, BOMs, and budget justifications for NSF, DOE, USDA applications" },
-              { icon: "⬡", title: "Custom Data Pipelines", desc: "Sensor → cloud → analysis workflows tailored to your research methodology" },
-              { icon: "◈", title: "Automated Missions", desc: "Repeatable survey patterns with terrain-following for longitudinal studies" },
-              { icon: "◉", title: "CV & ML Integration", desc: "Deploy trained models on aerial data — crop health, defect detection, wildlife counting" },
-            ].map((item) => (
-              <div key={item.title} className="border border-border-dim rounded-lg p-6 hover:border-accent-green/50 transition-colors">
-                <span className="text-2xl text-accent-green">{item.icon}</span>
-                <h3 className="font-mono text-sm font-bold tracking-wider mt-3 mb-2">{item.title}</h3>
-                <p className="text-text-secondary text-xs leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8">
-            <Link href="/services/ai-automation" className="btn-glitch inline-flex items-center gap-2 px-8 py-3 border border-accent-green text-accent-green font-mono text-xs tracking-widest rounded hover:bg-accent-green/10 transition-colors">
-              ▶ AI AUTOMATION SERVICES
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Research Areas */}
-      <section className="py-16 border-t border-border-dim">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="font-mono text-xs text-accent-orange tracking-widest">[OPS]</span>
-            <div className="h-px flex-1 bg-gradient-to-r from-accent-orange/50 to-transparent" />
-          </div>
-          <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-8">RESEARCH AREAS</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {[
-              { icon: "🌿", label: "Environmental Monitoring", desc: "Air quality, water sampling, ecosystem mapping" },
-              { icon: "🌾", label: "Agricultural Survey", desc: "Crop health, NDVI analysis, precision agriculture" },
-              { icon: "🏗️", label: "Infrastructure Inspection", desc: "Bridges, towers, pipelines, solar farms" },
-              { icon: "🔍", label: "Search & Rescue", desc: "Thermal imaging, autonomous search patterns" },
-              { icon: "🗺️", label: "Geological Mapping", desc: "Photogrammetry, LiDAR, terrain modeling" },
-            ].map((area) => (
-              <div key={area.label} className="border border-border-dim rounded-lg p-5 text-center hover:border-accent-orange/50 transition-colors">
-                <div className="text-2xl mb-2">{area.icon}</div>
-                <h3 className="font-mono text-xs font-bold tracking-wider mb-1">{area.label}</h3>
-                <p className="text-text-secondary text-[10px] leading-relaxed">{area.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Projects Preview */}
-      <section className="py-24">
+      {/* Featured Case Studies & Flagship Airframes (Immediately below Hero) */}
+      <section id="selected-builds" className="py-24 border-t border-border-dim scroll-mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-2">
             <span className="font-mono text-xs text-accent-orange tracking-widest">
@@ -92,98 +33,140 @@ export default async function Home() {
             </span>
             <div className="h-px flex-1 bg-gradient-to-r from-accent-orange/50 to-transparent" />
           </div>
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider">
-                RECENT BUILDS
+                FEATURED ENGINEERING &amp; CASE STUDIES
               </h2>
-              <p className="mt-2 text-text-secondary text-sm">
-                Select platforms from the active fleet.
+              <p className="mt-2 text-text-secondary text-base max-w-2xl">
+                A paid client payload integration study and two parametric VTOL airframes validated in PX4 + Gazebo Harmonic before fabrication.
               </p>
             </div>
             <Link
-              href="/projects"
-              className="hidden sm:inline-flex items-center gap-2 font-mono text-xs tracking-widest text-accent-orange hover:text-foreground transition-colors"
+              href="/projects/"
+              className="hidden sm:inline-flex items-center gap-2 font-mono text-xs tracking-widest text-accent-orange hover:text-foreground transition-colors shrink-0"
             >
-              VIEW ALL →
+              EXPLORE FULL HANGAR ({projects.length}) →
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
+          <div className="portfolio-grid featured-builds">
+            {featured.map((project) => (
+              <ProjectCard key={project.title} project={project} heading="h3" />
             ))}
           </div>
 
           <div className="mt-8 text-center sm:hidden">
             <Link
-              href="/projects"
+              href="/projects/"
               className="btn-glitch inline-flex items-center gap-2 px-6 py-3 border border-accent-orange text-accent-orange font-mono text-xs tracking-widest rounded hover:bg-accent-orange/10 transition-colors"
             >
-              VIEW ALL BUILDS →
+              EXPLORE FULL HANGAR ({projects.length}) →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Service Area Map */}
-      <ServiceAreaMap />
+      {/* Contract Service Matrix */}
+      <ServiceMatrix />
 
-      {/* Flight Log — Embedded YouTube reel */}
-      <FlightLog />
+      {/* Principal Engineer Credentials */}
+      <CredentialsSection />
 
-      {/* Live Telemetry Dashboard */}
-      <section className="relative overflow-hidden">
-        <VideoBackground mp4="/videos/search-rescue.mp4" webm="/videos/search-rescue.webm" poster="/videos/posters/search-rescue.jpg" opacity={0.06} />
+      {/* Research Labs & Industrial Inspection */}
+      <section className="py-24 border-t border-border-dim">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="font-mono text-xs text-accent-green tracking-widest">[LAB]</span>
+            <div className="h-px flex-1 bg-gradient-to-r from-accent-green/50 to-transparent" />
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+            <div className="lg:col-span-7">
+              <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-4">
+                ACADEMIC LABS &amp; COMMERCIAL R&amp;D
+              </h2>
+              <p className="text-text-secondary text-base leading-relaxed">
+                Most teams lose months buying an undersized airframe or debugging flight oscillations in the field. For UAV-IQ and the UCLA high-tunnel project, we diagnosed why a loaded X500 lost altitude during row corrections, modeled motor-thrust asymmetry in PX4 + Gazebo, and delivered a concrete platform specification for physical trials.
+              </p>
+            </div>
+            <div className="lg:col-span-5 lg:text-right self-end">
+              <Link
+                href="/uaviq-high-tunnel/"
+                className="btn-glitch inline-flex items-center gap-2 px-7 py-3.5 border border-accent-green text-accent-green font-mono text-xs tracking-widest rounded hover:bg-accent-green/10 transition-colors"
+              >
+                READ THE UCLA / UAV-IQ CASE STUDY →
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { code: "01", title: "Platform & Payload Sizing", desc: "Independent thrust-margin, mass-balance, and sensor-clearance audits before your team commits hardware budget." },
+              { code: "02", title: "Grant & Proposal Engineering", desc: "Defensible equipment specs, itemized BOMs, and technical justifications for NSF, USDA, DOE, and SBIR/STTR submissions." },
+              { code: "03", title: "GPS-Denied & Tunnel Ops", desc: "3D/2D LiDAR clearance, downward canopy ranging, and visual-inertial navigation for greenhouses, bridges, and industrial sites." },
+              { code: "04", title: "Turnkey Prototype Handover", desc: "Parametric CAD, custom PCBs, tuned PX4/ArduPilot parameters, SITL test harness, and operator documentation." },
+            ].map((item) => (
+              <div key={item.title} className="osd-card rounded-lg p-6">
+                <span className="font-mono text-xs text-accent-green tracking-widest">[{item.code}]</span>
+                <h3 className="font-mono text-sm font-bold tracking-wider mt-3 mb-2 text-foreground">{item.title}</h3>
+                <p className="text-text-secondary text-xs leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Flight Log — Embedded Video Builds & SITL Demos */}
+      <FlightLog videos={reel} />
+
+      {/* GCS Flight-State & Telemetry Model */}
+      <section className="relative overflow-hidden border-t border-border-dim">
+        <VideoBackground mp4="/videos/search-rescue.mp4" webm="/videos/search-rescue.webm" poster="/videos/posters/search-rescue.jpg" opacity={0.05} />
         <TelemetryDashboard />
       </section>
 
-      {/* Service Matrix */}
-      <ServiceMatrix />
-
-      {/* GitHub Activity */}
-      <GitHubActivity />
-
-      {/* Interactive Drone Builder */}
-      <section className="relative overflow-hidden">
-        <VideoBackground mp4="/videos/inspection.mp4" webm="/videos/inspection.webm" poster="/videos/posters/inspection.jpg" opacity={0.05} />
+      {/* Propulsion & Payload Sizing Estimator */}
+      <section className="relative overflow-hidden border-t border-border-dim">
+        <VideoBackground mp4="/videos/inspection.mp4" webm="/videos/inspection.webm" poster="/videos/posters/inspection.jpg" opacity={0.04} />
         <DroneBuilder />
       </section>
 
-      {/* Testimonials — Signal Intercepts */}
+      {/* Service Area Map */}
+      <ServiceAreaMap />
+
+      {/* GitHub Engineering Activity */}
+      <GitHubActivity />
+
+      {/* Engineering Endorsements */}
       <TestimonialsSection />
 
       {/* CTA Section */}
-      <section className="py-24 grid-bg relative">
-        <VideoBackground mp4="/videos/night-ops.mp4" webm="/videos/night-ops.webm" poster="/videos/posters/night-ops.jpg" opacity={0.1} />
+      <section className="py-24 grid-bg relative border-t border-border-dim">
+        <VideoBackground mp4="/videos/night-ops.mp4" webm="/videos/night-ops.webm" poster="/videos/posters/night-ops.jpg" opacity={0.08} />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         <div className="relative z-10 max-w-3xl mx-auto px-4 text-center">
-          <div className="font-mono text-[10px] tracking-[0.3em] text-accent-green mb-6">
-            ▸ TRANSMISSION OPEN
+          <div className="font-mono text-[11px] tracking-[0.3em] text-accent-green mb-5">
+            ▸ INQUIRIES &amp; SCOPING
           </div>
           <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-4">
-            READY TO BUILD?
+            SCOPE AN ENGINEERING ENGAGEMENT
           </h2>
-          <p className="text-text-secondary mb-8 max-w-xl mx-auto">
-            Whether you need a full autonomous platform, FPGA integration, or a
-            targeted consultation on flight controller firmware —
-            let&apos;s scope it out.
+          <p className="text-text-secondary mb-8 max-w-xl mx-auto leading-relaxed">
+            Share your payload, operating environment, and schedule. You’ll receive a clear technical scope, deliverables list, and fixed or milestone fee for a design review or build contract.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/contact"
+              href="/contact/"
               className="btn-glitch inline-flex items-center gap-2 px-10 py-4 bg-accent-orange text-black font-mono text-sm tracking-widest font-bold rounded hover:bg-accent-orange/90 transition-colors"
             >
-              ▶ INITIATE CONTACT
+              Discuss a project
             </Link>
-            <a
-              href="https://www.youtube.com/@ajayadahal6160"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 border border-border-dim text-text-secondary font-mono text-sm tracking-widest rounded hover:border-accent-orange hover:text-accent-orange transition-colors"
+            <Link
+              href="/services/"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-border-bright text-foreground font-mono text-sm tracking-widest rounded hover:border-accent-orange hover:text-accent-orange transition-colors"
             >
-              ▶ YOUTUBE CHANNEL
-            </a>
+              VIEW ENGAGEMENT SCOPES →
+            </Link>
           </div>
         </div>
       </section>

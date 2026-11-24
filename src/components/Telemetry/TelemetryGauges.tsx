@@ -3,7 +3,7 @@
 /* ── Telemetry Gauge Components ──
    Pure SVG gauges for altitude, battery, signal strength, compass, and data readouts. */
 
-import type { TelemetryData, FlightMode } from "./telemetrySimulator";
+import type { FlightMode } from "./telemetrySimulator";
 
 /* ── Circular Gauge (reusable arc gauge) ── */
 function ArcGauge({

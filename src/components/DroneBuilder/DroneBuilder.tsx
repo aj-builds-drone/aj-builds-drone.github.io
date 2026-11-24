@@ -73,14 +73,14 @@ export default function DroneBuilder() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center gap-3 mb-2">
-          <span className="font-mono text-xs text-accent-green tracking-widest">[BLD]</span>
+          <span className="font-mono text-xs text-accent-green tracking-widest">[SIZ]</span>
           <div className="h-px flex-1 bg-gradient-to-r from-accent-green/50 to-transparent" />
         </div>
         <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-2">
-          DRONE BUILDER
+          PROPULSION &amp; PAYLOAD SIZING ESTIMATOR
         </h2>
-        <p className="text-text-secondary text-sm mb-8">
-          Select components and see real-time thrust-to-weight, flight time, and BOM calculations.
+        <p className="text-text-secondary text-sm mb-8 max-w-2xl">
+          Preliminary mass-budget, thrust-to-weight margin, and baseline BOM sanity check before commissioning a custom platform design review.
         </p>
 
         {/* Step Progress Bar */}
@@ -97,7 +97,7 @@ export default function DroneBuilder() {
                   flex-1 py-2 font-mono text-[10px] md:text-xs tracking-widest border-b-2 transition-all
                   ${isActive ? "border-accent-green text-accent-green" : ""}
                   ${selected && !isActive ? "border-accent-orange text-accent-orange" : ""}
-                  ${!selected && !isActive ? "border-border-dim text-text-secondary/40" : ""}
+                  ${!selected && !isActive ? "border-border-dim text-text-secondary" : ""}
                   ${i <= currentStep ? "cursor-pointer hover:text-foreground" : "cursor-default"}
                 `}
               >
@@ -107,7 +107,7 @@ export default function DroneBuilder() {
           })}
           <div
             className={`flex-1 py-2 font-mono text-[10px] md:text-xs tracking-widest border-b-2 text-center transition-all ${
-              isSummary ? "border-accent-green text-accent-green" : "border-border-dim text-text-secondary/40"
+              isSummary ? "border-accent-green text-accent-green" : "border-border-dim text-text-secondary"
             }`}
           >
             SUMMARY

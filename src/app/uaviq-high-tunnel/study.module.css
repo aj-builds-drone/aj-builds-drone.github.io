@@ -1,0 +1,35 @@
+.study section, .option { scroll-margin-top: 5.5rem; }
+.study h1 { font-size: clamp(2.6rem, 4.8vw, 4.4rem); }
+.study p + p { margin-top: 1rem; }
+.section { margin-top: clamp(3rem, 6vw, 5.5rem); border-top: 1px solid var(--border-bright); padding-top: 2.5rem; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.option, .flight, .chart { border: 1px solid var(--border-dim); background: var(--bg-surface); }
+.option img { width: 100%; aspect-ratio: 1.6; object-fit: contain; background: #eef1f4; }
+.option > div { padding: clamp(1rem, 2.4vw, 1.75rem); }
+.option h3 { margin: .5rem 0 .8rem; font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
+.flight { margin-top: 1.75rem; overflow: hidden; }
+.flight video { display: block; width: 100%; height: auto; background: #101610; }
+.flight figcaption, .chart figcaption { padding: 1rem; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.25rem; }
+.metrics > div { border-left: 2px solid var(--accent-orange); padding-left: 1rem; }
+.metrics dt { font-size: .94rem; color: var(--text-secondary); }
+.metrics dd { font: 600 1.7rem/1.5 var(--font-jetbrains-mono), monospace; }
+.chart { margin: 1.25rem 0; padding: 1.2rem; }
+.chart figcaption { padding: 0 0 .75rem; }
+.chart div { display: grid; grid-template-columns: 1fr auto; gap: .4rem; margin: .6rem 0; }
+.chart i { display: block; grid-column: 1 / -1; background: var(--accent-orange); height: .5rem; }
+.chart div:last-child i { background: var(--accent-green); }
+.chart b { font-family: var(--font-jetbrains-mono), monospace; }
+@media (max-width: 700px) { .options, .metrics { grid-template-columns: 1fr; } }
+.selector { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .45rem; margin-top: 1.5rem; }
+.selector label { font-weight: 600; }
+.selector select {
+  width: min(100%, 29rem); min-width: 0; padding: .7rem .85rem; border: 1px solid var(--border-bright);
+  border-radius: .25rem; background: var(--bg-surface); color: var(--text-primary);
+}
+.selector select:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
+.selector + .flight { margin-top: .9rem; }
+.option > .turntable { padding:0; }
+.turntable > div { aspect-ratio:1.6; background-image:url("/projects/high-tunnel/baseline-turntable.webp"); background-size:600% 500%; }
+.turntable label { display:flex; align-items:center; gap:1rem; padding:.6rem 1rem; font-size:.9rem; border-bottom:1px solid var(--border-dim); }
+.turntable input { flex:1; min-width:0; accent-color:var(--accent-orange); }

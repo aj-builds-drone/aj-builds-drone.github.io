@@ -5,6 +5,8 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
+  { path: "/uaviq-high-tunnel/", name: "High-tunnel" },
+  { path: "/uaviq-high-tunnel/option-b/", name: "Custom" },
   { path: "/", name: "Home" },
   { path: "/projects/", name: "Projects" },
   { path: "/projects/vtol-plane/", name: "VTOL plane" },
@@ -65,10 +67,10 @@ test.describe("Accessibility — axe-core", () => {
             (v) =>
               `${v.id}: ${v.nodes.length} instances\n` +
               v.nodes
-                .map(
-                  (n) =>
-                    `  → fg=${(n.any?.[0]?.data as any)?.fgColor} bg=${(n.any?.[0]?.data as any)?.bgColor} ratio=${(n.any?.[0]?.data as any)?.contrastRatio} — ${n.html.slice(0, 100)}`
-                )
+                .map((n) => {
+                  const d = n.any?.[0]?.data as Record<string, unknown> | undefined;
+                  return `  → fg=${d?.fgColor} bg=${d?.bgColor} ratio=${d?.contrastRatio} — ${n.html.slice(0, 100)}`;
+                })
                 .join("\n")
           )
           .join("\n\n");
@@ -108,7 +110,7 @@ test.describe("Accessibility — Focus", () => {
       return el ? el.tagName : null;
     });
     expect(focused).toBeTruthy();
-    expect(["A", "BUTTON", "INPUT", "SELECT", "TEXTAREA"]).toContain(focused);
+    expect(["A", "BUTTON", "INPUT", "SELECT", "TEXTAREA", "SUMMARY"]).toContain(focused);
   });
 });
 

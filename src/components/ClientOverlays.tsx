@@ -10,16 +10,11 @@ const ParticleField = dynamic(
   () => import("@/components/Particles/ParticleField"),
   { ssr: false }
 );
-const ParallaxDrone = dynamic(
-  () => import("@/components/ParallaxDrone"),
-  { ssr: false }
-);
 
 export default function ClientOverlays() {
   return (
     <>
       <ParticleField />
-      <ParallaxDrone />
       <TerminalOverlay />
     </>
   );

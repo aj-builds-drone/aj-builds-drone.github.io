@@ -1,10 +1,10 @@
 [
   {
     "id": "bwb-vtol",
-    "title": "BLENDED-WING TAILSITTER",
-    "subtitle": "Takes Off Like a Rocket, Flies Like a Plane",
+    "title": "Blended-wing tailsitter",
+    "subtitle": "A twin-motor flying wing that takes off vertically and carries a payload in its center bay.",
     "thumbnail": "/projects/bwb-vtol/card.webp",
-    "image": "/projects/bwb-vtol/card.webp",
+    "image": "/projects/portfolio/bwb-vtol.webp",
     "status": "IN DEVELOPMENT",
     "bom": [
       "Pixhawk 6C Mini Flight Controller (PX4 + Tailsitter Patch)",
@@ -28,10 +28,10 @@
   },
   {
     "id": "vtol-plane",
-    "title": "TILT-ROTOR VTOL PLANE",
-    "subtitle": "3D-Printed Tricopter VTOL, Designed in Python",
+    "title": "Tilt-rotor VTOL",
+    "subtitle": "A printed tricopter with tilting front motors for the transition from hover to wing-borne flight.",
     "thumbnail": "/projects/vtol-plane/card.webp",
-    "image": "/projects/vtol-plane/card.webp",
+    "image": "/projects/portfolio/vtol-plane.webp",
     "status": "IN DEVELOPMENT",
     "bom": [
       "Pixhawk 6C Flight Controller (PX4)",
@@ -55,8 +55,9 @@
   },
   {
     "id": "stm32-rth-drone",
-    "title": "STM32 RETURN-TO-HOME DRONE",
-    "subtitle": "Custom PCB Flight Controller on F450 Frame",
+    "title": "STM32 return-to-home quadcopter",
+    "subtitle": "An F450 quadcopter flown with a custom STM32 flight controller and GPS return-to-home firmware.",
+    "image": "/projects/portfolio/stm32-rth-drone.webp",
     "thumbnail": "/images/stm32-drone.jpg",
     "status": "FLOWN",
     "bom": [
@@ -66,24 +67,45 @@
       "Brushless Motors + ESCs",
       "YMFC-32 Autonomous Firmware (Joop Brokking)"
     ],
-    "softwareStack": ["Arduino IDE", "KiCad", "STM32", "C/C++", "GrabCAD"],
-    "description": "A quadcopter flying on a flight controller built from scratch: an STM32 Blue Pill on a KiCad-designed board that sits on top of an F450 frame, running Joop Brokking's YMFC-32 firmware with GPS return to home. CAD model, schematic, board layout, assembly and flight test, with every file published on GrabCAD. A two-person build with 10,000+ views on Hackster.",
+    "softwareStack": ["Arduino IDE", "KiCad", "STM32", "C/C++"],
+    "description": "The F450 frame set the mounting footprint. Our two-person team laid out a carrier board in KiCad for the STM32 Blue Pill and integrated it with the aircraft’s GPS, motor controllers and radio. Joop Brokking’s YMFC-32 firmware supplied the flight-control and return-to-home functions.",
     "specs": {
       "controller": "STM32F103C8T6",
       "frame": "F450",
       "feature": "GPS Return to Home",
-      "views": "10,000+ on Hackster"
+      "firmware": "YMFC-32"
+    },
+    "videoReview": {
+      "category": "Build",
+      "focus": "Packaging the flight controller",
+      "diagramCaption": "The custom board brings GPS and radio inputs into the STM32. The firmware sends motor commands through the electronic speed controllers.",
+      "resultTitle": "From CAD to the flight field",
+      "evidence": "The layout view shows the board centered between the four arms. The outdoor footage shows the completed aircraft flying with the custom controller on board. A repeatable GPS return-accuracy figure would require logged landing positions from multiple returns.",
+      "stills": [
+        {
+          "label": "Controller layout",
+          "caption": "CAD view of the custom controller board mounted at the center of the F450 frame.",
+          "src": "/projects/stm32-rth-drone/2.webp"
+        },
+        {
+          "label": "Assembled aircraft",
+          "caption": "The assembled quadcopter and radio transmitter at the flight field.",
+          "src": "/projects/stm32-rth-drone/1.webp"
+        }
+      ]
     },
     "links": {
+      "full build": "/projects/stm32-rth-drone/",
       "hackster": "https://www.hackster.io/ajayadahal/diy-return-to-home-drone-using-stm32-bluepill-9b1886",
-      "youtube": "https://www.youtube.com/watch?v=x70c3RrDk2c",
-      "grabcad": "https://grabcad.com/library/joop-brokking-diy-autonomous-return-to-home-drone-with-gerber-file-1"
+      "cad": "https://grabcad.com/library/joop-brokking-diy-autonomous-return-to-home-drone-with-gerber-file-1",
+      "youtube": "https://www.youtube.com/watch?v=x70c3RrDk2c"
     }
   },
   {
     "id": "hovergames-2",
-    "title": "COVID-19 TESTING DRONE",
-    "subtitle": "NXP HoverGames Challenge 2 · Bonus Prize",
+    "title": "HoverGames sample collection drone",
+    "subtitle": "A sample-pickup prototype pairing an Android app with a flight-tested NXP quadcopter.",
+    "image": "/projects/portfolio/hovergames-2.webp",
     "thumbnail": "/images/hovergames2.jpg",
     "status": "FLOWN",
     "bom": [
@@ -94,22 +116,43 @@
       "Sample Box for a Swab Kit"
     ],
     "softwareStack": ["PX4", "PX4-Avoidance", "Android", "Firebase", "Google Maps API"],
-    "description": "A drone you order from a phone app to collect a COVID-19 test sample, so a sick person never has to leave quarantine. The app sends the location, the drone flies out with a swab kit, picks a safe spot to land with its camera and ultrasonic sensor, and returns once the sample is in its box. The Android app and Firebase backend were built and the drone flew on NXP's HoverGames kit; autonomous flight to the requested location was the next step. Won a bonus prize in NXP HoverGames Challenge 2.",
+    "description": "A person requesting a sample pickup needed a way to tell the operator where to send the aircraft. The Android app captured the pickup location and sent it to Firebase. The proposed aircraft combined a sample box with a camera and ultrasonic sensing for the landing approach.",
     "specs": {
       "competition": "HoverGames 2",
       "result": "Bonus Prize",
-      "fmu": "NXP FMUK66",
+      "controller": "NXP FMUK66",
       "app": "Android + Firebase"
     },
+    "videoReview": {
+      "category": "Competition",
+      "focus": "Linking a pickup request to an aircraft",
+      "diagramCaption": "The solid arrow follows the working request app. Dashed arrows mark the proposed dispatch link between the stored pickup request and the flight-tested aircraft.",
+      "resultTitle": "Two parts of the prototype",
+      "evidence": "The app demonstration shows the request interface alongside the database. A separate field test shows the NXP kit in flight. Autonomous dispatch to the selected location was the next integration step. The project earned a bonus prize in NXP HoverGames Challenge 2.",
+      "stills": [
+        {
+          "label": "Mobile app",
+          "caption": "The Android app alongside the Firebase console during development.",
+          "src": "/projects/hovergames-2/2.webp"
+        },
+        {
+          "label": "Flight trial",
+          "caption": "The HoverGames aircraft airborne during an outdoor test.",
+          "src": "/projects/hovergames-2/1.webp"
+        }
+      ]
+    },
     "links": {
+      "full build": "/projects/hovergames-2/",
       "youtube": "https://www.youtube.com/watch?v=gxKfjFzo7fg",
       "hackster": "https://www.hackster.io/ajayadahal/covid-19-testing-service-via-drone-65c52a"
     }
   },
   {
     "id": "px4-roi-tracking",
-    "title": "PX4 VISION FOLLOW-ME",
-    "subtitle": "Target Tracking With YOLO and ROS 2, in Simulation",
+    "title": "PX4 vision tracking",
+    "subtitle": "A ROS 2 vision system tested in simulation tracks a moving target and sends flight commands to PX4.",
+    "image": "/projects/portfolio/px4-roi-tracking.webp",
     "thumbnail": "/images/px4-roi.jpg",
     "status": "SIMULATED",
     "bom": [
@@ -120,22 +163,38 @@
       "Video Stream to QGroundControl"
     ],
     "softwareStack": ["PX4", "ROS 2", "YOLO", "OpenCV", "Gazebo", "QGroundControl"],
-    "description": "A drone that finds a target and follows it on its own. A YOLO detector locates the target in the camera and depth images, a ROS 2 node turns its position into offboard setpoints for PX4, and the video streams to QGroundControl. Developed and tested end to end in Gazebo against PX4 SITL, with a deployment guide for a Raspberry Pi companion computer.",
+    "description": "A bounding box locates a target in the camera image, but the aircraft also needs a sense of distance. The project paired color detections with depth data and used a ROS 2 controller to send tracking commands to PX4. The camera feed was also visible in QGroundControl.",
     "specs": {
       "autopilot": "PX4 SITL",
       "vision": "YOLO + Depth",
       "control": "ROS 2 Offboard",
       "stage": "Simulation"
     },
+    "videoReview": {
+      "category": "Simulation",
+      "focus": "Turning an image detection into a flight command",
+      "diagramCaption": "Color detections locate the target in the image. Depth supplies range. The ROS 2 controller combines them for the simulated PX4 aircraft.",
+      "resultTitle": "What the simulation exercised",
+      "evidence": "The recorded Gazebo run brings perception, offboard control and the ground display into the same test. The detection view lets a reviewer see what the controller was following. Camera latency and tracking accuracy on a physical aircraft remain open questions.",
+      "stills": [
+        {
+          "label": "Detection view",
+          "caption": "Bounding boxes mark detections in the simulated camera feed.",
+          "src": "/projects/px4-roi-tracking/3.webp"
+        }
+      ]
+    },
     "links": {
+      "full build": "/projects/px4-roi-tracking/",
       "youtube": "https://www.youtube.com/watch?v=-4iIzqeIK_s",
       "code": "https://github.com/AjayaDahal/px4-followme-ros2"
     }
   },
   {
     "id": "hovergames-3-hazard",
-    "title": "CHEMICAL HAZARD TESTING RANGER",
-    "subtitle": "NXP HoverGames 3 · Team Entry",
+    "title": "Chemical hazard testing ranger",
+    "subtitle": "A drone carries a sensor-equipped rover to a sampling site. The team tested the mission in simulation.",
+    "image": "/projects/portfolio/hovergames-3-hazard.webp",
     "thumbnail": "/images/hovergames3.jpg",
     "status": "SIMULATED",
     "bom": [
@@ -146,22 +205,44 @@
       "Ultrasonic Sensor + NEO-M8N GPS"
     ],
     "softwareStack": ["ROS", "Gazebo", "Flutter", "Firebase", "Google Maps API"],
-    "description": "A drone that delivers a small rover to a chemical facility. It lands, the rover drives inside to sample the air with a Bosch BME688 gas sensor while operators watch its video, and the drone flies it back to base. Requested from a phone app built with Flutter, Firebase and Google Maps. A three-person NXP HoverGames 3 entry, taken through design and Gazebo simulation.",
+    "description": "The concept paired an aircraft for transport with a small rover for access at ground level. The rover carried the proposed gas sensor and camera. Our three-person HoverGames team used a Flutter app for mission requests and built a Gazebo scene around the industrial sampling site.",
     "specs": {
       "competition": "HoverGames 3",
       "team": "3 People",
       "sensor": "Bosch BME688",
       "stage": "Simulation"
     },
+    "videoReview": {
+      "category": "Competition",
+      "focus": "Dividing the sampling mission",
+      "diagramCaption": "In the mission concept the aircraft transports the rover to the sampling area. The rover carries the camera and gas sensor for the ground portion.",
+      "resultTitle": "Reviewing the handoff",
+      "evidence": "The simulation shows the quadcopter lifting the rover and places both vehicles in the sampling environment. That made the transport sequence visible to the team. A field trial would need to establish how the loaded aircraft handles and how the sensor performs at the site.",
+      "stills": [
+        {
+          "label": "Rover transport",
+          "caption": "The simulated quadcopter lifts the rover at the industrial site.",
+          "src": "/projects/hovergames-3-hazard/3.webp"
+        },
+        {
+          "label": "Sampling site",
+          "caption": "The Gazebo scene used to represent the sampling area.",
+          "src": "/projects/hovergames-3-hazard/1.webp"
+        }
+      ]
+    },
     "links": {
+      "full build": "/projects/hovergames-3-hazard/",
       "youtube": "https://www.youtube.com/watch?v=Ba8dZ647reI",
       "hackster": "https://www.hackster.io/497750/chemical-hazard-testing-and-confirmation-ranger-7b50b6"
     }
   },
   {
     "id": "s500-build",
-    "title": "S500 QUADCOPTER BUILD",
-    "subtitle": "Kit Quadcopter: Assembled, Debugged and Flown",
+    "archived": true,
+    "title": "S500 quadcopter",
+    "subtitle": "Kit assembly, bench troubleshooting, and outdoor flight testing on an S500 frame.",
+    "image": "/projects/portfolio/s500-build.webp",
     "thumbnail": "/images/s500.jpg",
     "status": "FLOWN",
     "bom": [
@@ -171,21 +252,43 @@
       "LiPo Battery + RC Receiver"
     ],
     "softwareStack": [],
-    "description": "An S500 quadcopter built from the kit: assembled, its wiring debugged on the bench until everything checked out, then flown outdoors.",
+    "description": "The work centered on the connections between the receiver, flight controller and four motor controllers. Keeping the frame open during bench troubleshooting gave access to the wiring before the quadcopter went to the field.",
     "specs": {
       "frame": "S500",
       "config": "Quadcopter",
-      "build": "From the Kit",
+      "integration": "RC receiver + ESCs",
       "stage": "Flown"
     },
+    "videoReview": {
+      "category": "Build",
+      "focus": "Integrating the S500 kit",
+      "diagramCaption": "The battery supplies propulsion power to the electronic speed controllers. Their commands arrive by a separate path through the receiver and flight controller.",
+      "resultTitle": "From bench to field",
+      "evidence": "The bench view shows the electronics still exposed. The field view shows the operator flying the assembled aircraft. Together they document a complete hardware build through outdoor flight.",
+      "stills": [
+        {
+          "label": "Bench wiring",
+          "caption": "The S500 on the bench with its controller and wiring exposed.",
+          "src": "/projects/s500-build/2.webp"
+        },
+        {
+          "label": "Field test",
+          "caption": "The operator flies the S500 at an outdoor test field.",
+          "src": "/projects/s500-build/3.webp"
+        }
+      ]
+    },
     "links": {
+      "full build": "/projects/s500-build/",
       "youtube": "https://www.youtube.com/watch?v=yG9O7N9spW8"
     }
   },
   {
     "id": "shark-aero-rc",
-    "title": "SHARK 1:8 SCALE RC PLANE",
-    "subtitle": "3D-Printed From Shark.Aero's Published Design",
+    "archived": true,
+    "title": "Shark scale aircraft",
+    "subtitle": "A one-eighth-scale RC aircraft printed and assembled from Shark.Aero’s published design.",
+    "image": "/projects/portfolio/shark-aero-rc.webp",
     "thumbnail": "/images/shark-aero.jpg",
     "status": "BUILT",
     "bom": [
@@ -195,40 +298,70 @@
       "RC Transmitter and Receiver"
     ],
     "softwareStack": [],
-    "description": "A 1:8 scale model of the Shark two-seat light aircraft, printed from the free design that Shark.Aero, the full-size aircraft's maker, publishes, then assembled with its motor, servos and RC gear. The video covers the print and the assembly; it has not been flown yet.",
+    "description": "Shark.Aero supplied the one-eighth-scale airframe design. The work here covered printing the sections, joining the wing and fuselage, and integrating a brushless motor, control-surface servos and radio gear. The wing and assembly views show the change from individual printed parts to an aircraft.",
     "specs": {
       "type": "Fixed-Wing",
       "scale": "1:8",
-      "design": "Shark.Aero (Free)",
+      "design": "Shark.Aero",
       "stage": "Built, Not Flown"
     },
+    "videoReview": {
+      "category": "Build",
+      "focus": "Building from an existing airframe design",
+      "diagramCaption": "Two systems share the radio receiver. One moves the control surfaces through servos. The other regulates the brushless motor through the speed controller.",
+      "resultTitle": "Ground-build review",
+      "evidence": "The recording follows the printed wing through fitting on the fuselage. The documented milestone is an assembled RC model. A balance check, a control-surface check and a maiden flight would be needed to evaluate its handling.",
+      "stills": [
+        {
+          "label": "Printed wing",
+          "caption": "A printed wing section with its blue-and-white finish.",
+          "src": "/projects/shark-aero-rc/1.webp"
+        },
+        {
+          "label": "Airframe assembly",
+          "caption": "Fitting the wing during assembly of the scale aircraft.",
+          "src": "/projects/shark-aero-rc/3.webp"
+        }
+      ]
+    },
     "links": {
+      "full build": "/projects/shark-aero-rc/",
       "youtube": "https://www.youtube.com/watch?v=zGE-E661loY"
     }
   },
   {
     "id": "collide-o-scope",
-    "title": "COLLIDE-O-SCOPE",
-    "subtitle": "Guardrail Collision Alerts · Senior Design IoT System",
+    "title": "Collide-O-Scope roadside impact network",
+    "subtitle": "Field-tested LoRa + cellular roadside impact telemetry developed for industry sponsor Atwood Fence Company.",
     "kind": "IoT",
-    "thumbnail": "/images/collide-o-scope.jpg",
+    "image": "/projects/portfolio/collide-o-scope.webp",
+    "thumbnail": "/projects/portfolio/collide-o-scope.webp",
     "status": "FIELD TESTED",
     "bom": [
-      "Kinetic Impact Sensor on the Guardrail",
-      "Microcontroller Node (Arduino C++)",
-      "LoRa Radio + Cellular Uplink",
-      "Roadside Power Supply",
-      "Phone App + Web Dashboard"
+      "Roadside Kinetic Impact Sensor Node",
+      "Embedded C++ Microcontroller Unit",
+      "Long-Range LoRa Mesh + Cellular Backhaul",
+      "Weatherproof Roadside Power Subsystem",
+      "Flutter Mobile Alert App + Firebase Cloud Dashboard"
     ],
-    "softwareStack": ["C++", "LoRa", "Cellular", "Flutter", "Firebase"],
-    "description": "WRECKS, a Wireless Roadside Emergency Collision Kinetic Sensor, and not a drone: a node on the guardrail detects an impact and sends a real-time alert over LoRa and cellular to a phone app and a web dashboard. Mississippi State senior design, 2022: a five-person team led by Ajaya, with Atwood Fence Company as industry advisor, field-tested at their site.",
+    "softwareStack": ["Embedded C++", "LoRa RF", "Cellular IoT", "Flutter", "Firebase"],
+    "description": "Wireless Roadside Emergency Collision Kinetic Sensor (WRECKS): an industrial embedded telemetry network mounted on highway guardrails to detect vehicle impacts and dispatch real-time GPS alerts over LoRa and cellular backhaul. Led a five-engineer capstone team at Mississippi State University with Atwood Fence Company as industry sponsor, taking the hardware from schematic and enclosure build through live crash-impact field testing at the sponsor's facility.",
     "specs": {
-      "type": "IoT Sensor Network",
-      "role": "Team Lead (5)",
-      "radio": "LoRa + Cellular",
+      "system": "LoRa + Cellular IoT",
+      "role": "Engineering Lead (5)",
+      "sponsor": "Atwood Fence Co.",
       "stage": "Field Tested"
     },
+    "videoReview": {
+      "category": "Build",
+      "focus": "End-to-end impact sensing to cloud dispatch",
+      "diagramCaption": "Guardrail kinetic nodes transmit impact events over LoRa to a cellular gateway, triggering real-time Firebase alerts on operator mobile and web dashboards.",
+      "resultTitle": "Sponsor-site impact validation",
+      "evidence": "Led a five-person engineering team from architecture and embedded firmware through physical installation and live impact testing at Atwood Fence Company's test site.",
+      "stills": []
+    },
     "links": {
+      "full build": "/projects/collide-o-scope/",
       "youtube": "https://www.youtube.com/watch?v=Iy9BQ6hLyu4",
       "pitch": "https://www.youtube.com/watch?v=h99lT8m0vn4",
       "site": "https://collide-o-scope-msu.github.io/"

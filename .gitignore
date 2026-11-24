@@ -72,3 +72,20 @@ UPGRADE_PLAN.md
 
 # raw uncompressed video sources (keep only compressed)
 public/videos/*-raw.mp4.env.secrets
+
+# local private operations, CRM databases & agent workspace (never publish)
+/.local-archive/
+/admin/
+/automation/
+/skills/
+AGENTS.md
+SOUL.md
+IDENTITY.md
+USER.md
+HEARTBEAT.md
+TOOLS.md
+src/app/_email-preview/
+src/app/_linkedin-content/
+*.db
+*.sqlite
+*.sqlite3

@@ -5,7 +5,7 @@
    and real-time data readouts. State machine cycles through a full
    flight: IDLE → ARMED → TAKEOFF → MISSION → RTL → LAND → repeat. */
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import AttitudeIndicator from "./AttitudeIndicator";
 import {
@@ -30,22 +30,19 @@ export default function TelemetryDashboard() {
   const lastTimeRef = useRef(0);
   const rafRef = useRef<number>(0);
 
-  const animate = useCallback((time: number) => {
-    if (!simRef.current) return;
-    if (lastTimeRef.current === 0) lastTimeRef.current = time;
-    const dt = Math.min((time - lastTimeRef.current) / 1000, 0.1); // cap dt
-    lastTimeRef.current = time;
-
-    const newData = simRef.current.tick(dt);
-    setData(newData);
-    rafRef.current = requestAnimationFrame(animate);
-  }, []);
-
   useEffect(() => {
     simRef.current = createTelemetrySimulator();
-    rafRef.current = requestAnimationFrame(animate);
+    const tick = (time: number) => {
+      if (!simRef.current) return;
+      if (lastTimeRef.current === 0) lastTimeRef.current = time;
+      const dt = Math.min((time - lastTimeRef.current) / 1000, 0.1);
+      lastTimeRef.current = time;
+      setData(simRef.current.tick(dt));
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [animate]);
+  }, []);
 
   if (!data) return null;
 
@@ -60,14 +57,14 @@ export default function TelemetryDashboard() {
           className="mb-12"
         >
           <div className="flex items-center gap-3 mb-2">
-            <span className="font-mono text-xs text-accent-orange tracking-widest">[TLM]</span>
+            <span className="font-mono text-xs text-accent-orange tracking-widest">[GCS]</span>
             <div className="h-px flex-1 bg-gradient-to-r from-accent-orange/50 to-transparent" />
           </div>
           <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider">
-            LIVE TELEMETRY
+            GCS FLIGHT-STATE &amp; TELEMETRY MODEL
           </h2>
-          <p className="mt-2 text-text-secondary text-sm">
-            Simulated UAV flight data — full mission cycle with real-time SVG gauges.
+          <p className="mt-2 text-text-secondary text-sm max-w-2xl">
+            Interactive Ground Control Station instrument preview modeling an autonomous PX4 mission state machine (IDLE → ARMED → TAKEOFF → WAYPOINT → RTL → LAND).
           </p>
         </motion.div>
 

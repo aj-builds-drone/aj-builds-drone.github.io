@@ -4,6 +4,8 @@
 import { test, expect } from "@playwright/test";
 
 const PAGES = [
+  { path: "/uaviq-high-tunnel/", title: "UAV" },
+  { path: "/uaviq-high-tunnel/option-b/", title: "UAV" },
   { path: "/", title: "AJ Builds Drone" },
   { path: "/projects/", title: "Hangar" },
   { path: "/projects/vtol-plane/", title: "VTOL" },

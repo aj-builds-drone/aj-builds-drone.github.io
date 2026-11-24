@@ -42,7 +42,7 @@ export default function ServiceAreaMap() {
         </div>
         <h2 className="font-mono text-2xl md:text-3xl font-bold tracking-wider mb-2">SERVICE AREA MAP</h2>
         <p className="text-text-secondary text-sm mb-8 max-w-xl">
-          Drone operations coverage across the United States. Available for deployment nationwide with 48hr notice.
+          Based in Austin, Texas. Remote design reviews and on-site work are scoped to each project.
         </p>
 
         {/* Map Container */}

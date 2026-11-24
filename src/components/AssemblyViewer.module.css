@@ -1,0 +1,115 @@
+.viewer {
+  margin: 2rem 0 3.5rem;
+  border: 1px solid var(--border-bright);
+  border-radius: 0.45rem;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.header,
+.controls,
+.tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.header {
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-dim);
+}
+.header h2 {
+  font:
+    600 1rem/1.5 var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 0.02em;
+}
+.viewer button,
+.viewer select {
+  cursor: pointer;
+}
+.header button,
+.controls button,
+.controls select {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-bright);
+  border-radius: 0.25rem;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+.preview {
+  display: grid;
+  width: 100%;
+  position: relative;
+  background: #15191c;
+}
+.preview img {
+  width: 100%;
+  height: clamp(17rem, 40vw, 30rem);
+  object-fit: contain;
+}
+.preview span {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(10, 10, 10, 0.9);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  font:
+    600 0.8rem var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 0.25rem;
+  padding: 0.65rem 0.95rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.preview:hover span {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #27343d;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.frame {
+  width: min(100%, 48rem);
+  aspect-ratio: 1.6;
+  background-size: 600% 500%;
+  background-repeat: no-repeat;
+}
+.controls {
+  padding: 1rem;
+  gap: 1rem 1.5rem;
+}
+.controls label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  max-width: 100%;
+}
+.controls select {
+  max-width: 100%;
+  width: 15rem;
+}
+.controls button:hover,
+.header button:hover {
+  border-color: var(--accent-orange);
+}
+.viewer .help {
+  padding: 0 1rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.controls button[aria-pressed="true"] {
+  color: var(--accent-orange);
+}

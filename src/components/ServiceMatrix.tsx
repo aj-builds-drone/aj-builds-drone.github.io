@@ -83,8 +83,7 @@ export default function ServiceMatrix() {
             SERVICE MATRIX
           </h2>
           <p className="mt-2 text-text-secondary text-base max-w-2xl">
-            Four verticals. Modular engagement. Scale from a single
-            consultation to a full platform build.
+            Commission a design review or bring me in to integrate and test a system.
           </p>
         </motion.div>
 
@@ -117,10 +116,10 @@ export default function ServiceMatrix() {
                 </p>
 
                 {/* Capabilities */}
-                <div className="mt-auto">
-                  <h4 className="font-mono text-xs text-accent-orange tracking-widest mb-3">
-                    // CAPABILITIES
-                  </h4>
+                <details className="mt-auto">
+                  <summary className="cursor-pointer font-mono text-xs text-accent-orange tracking-widest mb-3">
+                    {"// CAPABILITIES"}
+                  </summary>
                   <ul className="space-y-1.5">
                     {service.capabilities.map((cap, j) => (
                       <li
@@ -132,7 +131,7 @@ export default function ServiceMatrix() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </details>
               </div>
 
               {/* Card Footer */}

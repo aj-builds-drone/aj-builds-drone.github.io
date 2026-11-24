@@ -1,130 +1,134 @@
-import { getProjects } from "@/lib/getProjects";
+import Link from "next/link";
+import { getHangarProjects } from "@/lib/getProjects";
 
 export const metadata = {
-  title: "Capabilities Deck — AJ Builds Drone",
+  title: "Capabilities Brief",
+  description: "Printable one-page UAV & embedded systems capabilities brief for AJ Builds Drone (Ajaya Dahal).",
   robots: "noindex",
 };
 
 export default async function CapabilitiesDeckPage() {
-  const projects = await getProjects();
-  const featured = projects.slice(0, 3);
+  const projects = (await getHangarProjects()).slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 print:text-black">
+    <div className="studio print:p-0">
       <style
-        dangerouslySetInnerHTML={{ __html: `
+        dangerouslySetInnerHTML={{
+          __html: `
           @media print {
-            nav, footer, .no-print { display: none !important; }
-            body { background: white !important; }
+            nav, footer, .scanline-overlay, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #111111 !important; }
+            .deck-sheet { border: none !important; background: #ffffff !important; color: #111111 !important; padding: 0 !important; }
+            .deck-sheet * { color: #111111 !important; border-color: #cccccc !important; background: transparent !important; }
             @page { margin: 0.5in; size: letter; }
           }
-          .deck-page {
-            max-width: 8.5in;
-            margin: 0 auto;
-            padding: 2rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-          }
-          .deck-page h1, .deck-page h2, .deck-page h3 { font-family: inherit; }
-        ` }}
+        `,
+        }}
       />
 
-      <div className="deck-page">
+      <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-8">
+        <Link
+          href="/services/"
+          className="font-mono text-xs tracking-widest uppercase text-text-secondary hover:text-accent-orange transition-colors"
+        >
+          ← ENGINEERING SERVICES
+        </Link>
+        <p className="font-mono text-xs text-text-secondary">
+          Tip: Use browser Print (<kbd className="px-1.5 py-0.5 border border-border-bright rounded">Ctrl/Cmd + P</kbd>) to save a clean 1-page PDF for procurement or grant attachments.
+        </p>
+      </div>
+
+      <div className="deck-sheet rounded-lg border border-border-dim bg-surface p-6 sm:p-10 space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between border-b-2 border-gray-900 pb-4 mb-6">
+        <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-border-bright pb-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">AJ BUILDS DRONE</h1>
-            <p className="text-sm text-gray-600 mt-1">
-              Custom UAV Platforms for Academic Research &amp; Industrial Inspection
+            <p className="font-mono text-xs tracking-widest uppercase text-accent-orange mb-1">
+              CAPABILITIES BRIEF // UAV &amp; EMBEDDED SYSTEMS
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">AJ Builds Drone</h1>
+            <p className="text-sm text-text-secondary mt-2 max-w-xl">
+              Ajaya Dahal · Principal UAV Systems Contractor &amp; Sr. FPGA Engineer (AMD/Xilinx) · M.S. ECE (Mississippi State University)
             </p>
           </div>
-          <div className="text-right text-xs text-gray-500">
+          <div className="font-mono text-xs text-text-secondary sm:text-right space-y-1 shrink-0">
+            <div className="text-accent-green font-bold">✓ FAA PART 107 CERTIFIED</div>
+            <div>Austin, TX · Worldwide Remote &amp; Field</div>
+            <div>ajayadesign@gmail.com</div>
             <div>aj-builds-drone.github.io</div>
-            <div>FAA Part 107 Certified</div>
-            <div className="mt-1 inline-block border border-green-700 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">
-              ✓ PART 107
-            </div>
           </div>
-        </div>
+        </header>
 
-        {/* Services */}
-        <h2 className="text-lg font-bold mb-4 tracking-wider">SERVICES</h2>
-        <div className="grid grid-cols-2 gap-4 mb-8">
-          {[
-            { icon: "⬡", title: "Custom UAV Data Pipelines", desc: "Sensor → Cloud → Analysis. Multispectral, LiDAR, thermal." },
-            { icon: "◈", title: "Automated Flight Planning", desc: "Survey grids, terrain-following, multi-battery missions." },
-            { icon: "◉", title: "Computer Vision Integration", desc: "Crop analysis, defect detection, environmental monitoring." },
-            { icon: "▣", title: "Research Proposal Support", desc: "Equipment specs, BOMs, and budget justifications for grants." },
-          ].map((s) => (
-            <div key={s.title} className="border border-gray-300 rounded p-3">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-lg">{s.icon}</span>
-                <h3 className="text-sm font-bold">{s.title}</h3>
+        {/* Core Capabilities */}
+        <section>
+          <h2 className="font-mono text-sm tracking-widest uppercase text-accent-orange mb-4">
+            Core Contract Capabilities
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              {
+                title: "Platform & Payload Design Reviews",
+                desc: "Independent thrust-margin, CG/inertia, sensor placement, and risk audits for research & commercial payloads.",
+              },
+              {
+                title: "Custom VTOL & Multirotor Engineering",
+                desc: "Parametric Python CAD, 100+ check verification gates, LW-PLA/PETG + carbon airframes, and static thrust testing.",
+              },
+              {
+                title: "PX4, ROS 2 & Gazebo Digital Twins",
+                desc: "Software-in-the-loop mission validation, custom transition tuning, stereo depth/LiDAR perception, and GPS-denied ops.",
+              },
+              {
+                title: "Custom STM32 PCBs & FPGA Avionics",
+                desc: "KiCad carrier boards, bare-metal/Linux drivers, SystemVerilog RTL, and Zynq UltraScale+ hardware integration.",
+              },
+            ].map((s) => (
+              <div key={s.title} className="border border-border-dim rounded p-4 bg-background/50">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-foreground mb-1.5">
+                  {s.title}
+                </h3>
+                <p className="text-xs text-text-secondary leading-relaxed">{s.desc}</p>
               </div>
-              <p className="text-xs text-gray-600">{s.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Example Builds */}
-        <h2 className="text-lg font-bold mb-4 tracking-wider">EXAMPLE BUILDS</h2>
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          {featured.map((p) => (
-            <div key={p.id} className="border border-gray-300 rounded p-3">
-              <h3 className="text-xs font-bold mb-2 leading-tight">{p.title}</h3>
-              <p className="text-[10px] text-gray-600 mb-2">{p.subtitle}</p>
-              <div className="space-y-0.5">
-                {Object.entries(p.specs || {}).slice(0, 4).map(([k, v]) => (
-                  <div key={k} className="text-[10px]">
-                    <span className="text-gray-500">{k}:</span>{" "}
-                    <span className="font-medium">{v}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-2 flex flex-wrap gap-1">
-                {p.softwareStack?.slice(0, 3).map((s) => (
-                  <span
-                    key={s}
-                    className="text-[9px] bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Research Areas */}
-        <h2 className="text-lg font-bold mb-4 tracking-wider">RESEARCH AREAS</h2>
-        <div className="flex flex-wrap gap-3 mb-8">
-          {[
-            "Environmental Monitoring",
-            "Agricultural Survey",
-            "Infrastructure Inspection",
-            "Search & Rescue",
-            "Geological Mapping",
-          ].map((area) => (
-            <span
-              key={area}
-              className="text-xs border border-gray-400 rounded-full px-3 py-1"
-            >
-              {area}
-            </span>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="border-t-2 border-gray-900 pt-4 mt-auto flex items-center justify-between">
-          <div className="text-xs text-gray-600">
-            <div className="font-bold text-gray-900">Get a Quote</div>
-            <div>aj-builds-drone.github.io/services/ai-automation</div>
-            <div>Quotes starting at $2,500 for research platforms</div>
+            ))}
           </div>
-          <div className="text-right text-[10px] text-gray-400">
-            <div>Austin, TX — Available Nationwide</div>
-            <div>FAA Part 107 • PX4 • ROS2 • Computer Vision</div>
+        </section>
+
+        {/* Representative Programs */}
+        <section>
+          <h2 className="font-mono text-sm tracking-widest uppercase text-accent-orange mb-4">
+            Representative Engineering Programs
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {projects.map((p) => (
+              <div key={p.title} className="border border-border-dim rounded p-4 bg-background/50">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-accent-green mb-1">
+                  {p.stage}
+                </div>
+                <h3 className="text-sm font-semibold text-foreground mb-1">{p.title}</h3>
+                <p className="text-xs text-text-secondary leading-relaxed mb-2.5">{p.text}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tags.map((t) => (
+                    <span key={t} className="font-mono text-[10px] px-2 py-0.5 rounded border border-border-dim text-text-secondary">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </section>
+
+        {/* Technical Credentials */}
+        <section className="border-t border-border-dim pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-xs text-text-secondary space-y-1">
+            <strong className="font-mono uppercase tracking-wider text-foreground block">
+              Credentials &amp; Track Record
+            </strong>
+            <span>FAA Part 107 Remote Pilot · 60+ Hrs Fixed-Wing (Soloed) · 12 Peer-Reviewed Publications · 8× AMD Engineering Awards</span>
+          </div>
+          <Link href="/contact/" className="no-print primary shrink-0 !m-0">
+            Request Scoped Quote
+          </Link>
+        </section>
       </div>
     </div>
   );
