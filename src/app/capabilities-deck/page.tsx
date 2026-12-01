@@ -54,7 +54,7 @@ export default async function CapabilitiesDeckPage() {
             <div className="text-accent-green font-bold">✓ FAA PART 107 CERTIFIED</div>
             <div>Austin, TX · Worldwide Remote &amp; Field</div>
             <div>ajayadesign@gmail.com</div>
-            <div>aj-builds-drone.github.io</div>
+            <div>drones.ajayadesign.com</div>
           </div>
         </header>
 

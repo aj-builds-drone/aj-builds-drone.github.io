@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { SectionHeader, StatBox } from "@/components/HUDElements";
 
 const MEDIA = "/projects/bwb-vtol";
-const PAGE_URL = "https://aj-builds-drone.github.io/projects/bwb-vtol/";
+const PAGE_URL = "https://drones.ajayadesign.com/projects/bwb-vtol/";
 const SUMMARY =
   "A 3D-printed blended-wing delivery drone with two props and nothing that tilts. It stands on its tail, climbs like a rocket, pitches over and flies as a flying wing, then hovers to drop a 250 g parcel. Designed in Python, checked by a 23-point gate and a premortem, flown through a full delivery in PX4 + Gazebo simulation, and sliced for two printers: printing next.";
 

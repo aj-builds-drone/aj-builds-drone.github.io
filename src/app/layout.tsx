@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://aj-builds-drone.github.io";
+const siteUrl = "https://drones.ajayadesign.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -129,6 +129,11 @@ const jsonLd = {
       priceRange: "$$",
       email: "ajayadesign@gmail.com",
       founder: { "@id": `${siteUrl}/#person` },
+      parentOrganization: {
+        "@type": "Organization",
+        name: "AjayaDesign",
+        url: "https://ajayadesign.com/",
+      },
       serviceType: [
         "Custom UAV Hardware Integration",
         "Computer Vision & SLAM Development",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aj-builds-drone.github.io/sitemap.xml
+Sitemap: https://drones.ajayadesign.com/sitemap.xml

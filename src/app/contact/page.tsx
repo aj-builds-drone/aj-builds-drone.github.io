@@ -75,7 +75,7 @@ export default function ContactPage() {
     payload.append("_template", "box");
     payload.append(
       "_autoresponse",
-      `Thank you for contacting AJ Builds Drone!\n\nYour RFQ (REF: ${ref}) has been received. We'll review your project requirements and follow up about scope and fees.\n\nIn the meantime, feel free to check out our recent builds at https://aj-builds-drone.github.io/projects/\n\n— AJ Builds Drone | aj-builds-drone.github.io`,
+      `Thank you for contacting AJ Builds Drone!\n\nYour RFQ (REF: ${ref}) has been received. We'll review your project requirements and follow up about scope and fees.\n\nIn the meantime, feel free to check out our recent builds at https://drones.ajayadesign.com/projects/\n\n— AJ Builds Drone | drones.ajayadesign.com`,
     );
 
     try {

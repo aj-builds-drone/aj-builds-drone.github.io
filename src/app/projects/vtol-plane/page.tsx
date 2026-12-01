@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { SectionHeader, StatBox } from "@/components/HUDElements";
 
 const MEDIA = "/projects/vtol-plane";
-const PAGE_URL = "https://aj-builds-drone.github.io/projects/vtol-plane/";
+const PAGE_URL = "https://drones.ajayadesign.com/projects/vtol-plane/";
 const SUMMARY =
   "A 3D-printed tilt-rotor tricopter VTOL: every part generated in Python, sliced from the command line, checked by a 123-check verification gate and flown in PX4 + Gazebo simulation.";
 
