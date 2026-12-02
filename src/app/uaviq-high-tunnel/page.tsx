@@ -1,7 +1,7 @@
 import BaselineViewer from "./BaselineViewer";
 import FlightComparison from "./FlightComparison";
+import QuoteOptions from "./QuoteOptions";
 import Image from "next/image";
-import Link from "next/link";
 import { portfolioMetadata } from "@/lib/portfolioMetadata";
 import styles from "./study.module.css";
 
@@ -24,7 +24,10 @@ export default function CaseStudy() {
             during corrections inside the tunnel. We evaluated two airframes and
             recommended a one-litre configuration for the first physical trials.
           </p>
-          <a className="inline-link" href="#simulation">Watch the simulated flight</a>
+          <div className="flex flex-wrap gap-5 items-center">
+            <a className="inline-link" href="#simulation">Watch the simulated flight</a>
+            <a className="inline-link" href="#quote">View build options &amp; quote</a>
+          </div>
         </div>
         <figure>
           <Image src="/projects/portfolio/high-tunnel.webp" width={1200} height={750}
@@ -122,13 +125,17 @@ export default function CaseStudy() {
         </div>
       </section>
 
-      <section className="editorial-row">
-        <h2>What we prescribed for the client</h2>
-        <div><p>Start with Option A and the one-litre releaser. It addressed the immediate lift problem while preserving the team’s autonomy work. Keep Option B available if payload access or packaging becomes the limiting factor.</p>
-          <p>Before a crop-row trial, we recommended weighing the assembled aircraft, checking loaded hover against the estimates, and verifying canopy ranging, doorway clearance, and landing repeatability in the actual tunnel. The engagement delivered a design recommendation and simulation evidence for that decision.</p>
-          <Link className="primary" href="/contact/">Discuss a paid design review</Link>
-        </div>
+      <section id="quote" className={styles.section} aria-labelledby="quote-heading">
+        <p className="eyebrow">Build proposal · Reference X650-HT-2026-ABC · 2 December 2026</p>
+        <h2 id="quote-heading">X650 build options &amp; quote</h2>
+        <p className="lede">
+          Three modular build packages structured for UCLA&rsquo;s two-budget split, where UCLA drop-ships
+          hardware directly (tax-exempt), provides prepaid shipping labels and outbound packaging, and
+          purchases/handles its own 6S flight batteries.
+        </p>
+        <QuoteOptions />
       </section>
+
     </article>
   );
 }
